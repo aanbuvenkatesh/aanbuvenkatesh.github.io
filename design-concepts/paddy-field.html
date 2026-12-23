@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paddy field</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR,VOLM@100..900,0..100,0..100&amp;display=swap"><style>
+body{margin:0;background:#fff;color:#15301c;font:400 18px/1.6 Commissioner,"Trebuchet MS",sans-serif}
+a{color:#22662f}a:hover{color:#15301c}
+.page *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.page{overflow-x:clip;font-variation-settings:"FLAR" 60}
+.page h1,.page h2,.page h3,.page p{margin:0}
+.page a:focus-visible{outline:3px solid #15301c;outline-offset:4px;border-radius:2px}
+.pad{padding-inline:max(20px,calc((100% - 1240px)/2))}
+.field{position:relative;height:clamp(700px,61vw,880px);overflow:hidden;background:#fff}
+.field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.field .grass{top:auto;bottom:0}
+.nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 30px;padding-block:20px}
+.nav a{color:#15301c;text-decoration:none;padding:10px 0;font-size:17px}.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .me{margin-right:auto;font-weight:700;font-size:20px}
+.lead{position:relative;z-index:1;pointer-events:none;margin-top:clamp(10px,2.4vw,36px)}
+.lead h1{font-size:clamp(42px,6.4vw,96px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variation-settings:"FLAR" 100;max-width:11em}
+.lead h1 span{display:inline-block;transform-origin:30% 88%;will-change:transform}
+.lead p{font-size:20px;line-height:1.5;max-width:31em;margin-top:24px}
+.jobs{padding-block:88px 96px}
+.page h2{font-size:clamp(32px,3.8vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.025em;font-variation-settings:"FLAR" 100}
+.jobs h2+p{margin-top:16px;max-width:36em}
+.job{margin-top:36px}
+.job canvas{display:block;width:100%;height:120px}
+.job .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:12px 44px;padding-top:20px}
+.job h3{font-size:26px;line-height:1.2;font-weight:750}
+.job .when{color:#4b6350;font-size:16px;margin-top:4px}
+.job .fig{font-size:22px;line-height:1.25;font-weight:700;color:#22662f}
+.barn{background:#f2c230;padding-block:84px}
+.barn .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 44px}
+.barn h2{grid-column:1/-1;margin-bottom:12px}
+.barn h3{font-size:21px;line-height:1.2;font-weight:750}
+.barn p{margin-top:8px;font-size:17px}
+.end{background:#174a26;color:#fff;padding-block:84px 64px}
+.end .in{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:center}
+.end .pic{width:200px;height:200px;border-radius:50%;overflow:hidden;position:relative}
+.end .pic img{position:absolute;width:276px;height:auto;left:-38px;top:-17px}
+.end p{margin-top:14px;max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:22px}
+.links a{color:#fff;font-weight:700;text-underline-offset:6px;padding:8px 0}.links a:hover{color:#f2c230}.end a:focus-visible{outline-color:#f2c230}
+@media(max-width:900px){.field{height:820px}.job .row{grid-template-columns:minmax(0,1fr)}.barn .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nav .me{width:100%}.nav{gap:0 20px}.nav a{font-size:16px}.lead p{font-size:18px}.barn .in,.end .in{grid-template-columns:minmax(0,1fr)}.end .in{gap:28px}.jobs{padding-top:60px}.job canvas{height:88px}}
+</style></head><body>
+<div class="page">
+<header class="field">
+<canvas class="back" aria-hidden="true"></canvas>
+<canvas class="grass" aria-hidden="true"></canvas>
+<nav class="nav pad" aria-label="Main"><a class="me" href="#top">Anbuvenkatesh A</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://aanbuvenkatesh.github.io/Resume.pdf">Résumé</a></nav>
+<div class="lead pad" id="top">
+<h1><span>I</span> <span>build</span> <span>systems</span> <span>that</span> <span>bend</span> <span>and</span> <span>stay</span> <span>standing</span></h1>
+<p>I’m Anbuvenkatesh, a senior software engineer and team lead in Chennai, with eleven years in banking, satellite internet and restaurants.</p>
+</div>
+</header>
+<main>
+<section class="jobs pad" id="work"><h2>Four fields so far</h2><p>Each strip is as long as the time I spent there. The oldest is ripe, and the newest has just been planted.</p>
+<article class="job"><canvas data-len="0.24" data-ripe="0" aria-hidden="true"></canvas><div class="row"><div><h3>Toast</h3><p class="when">Senior software engineer, since September 2025</p></div><p class="fig">Peak database load from over 80% to under 40%</p><p>Leads a team of eight. Built the embedding pipeline behind semantic search, and halved average onboarding time with LLM-assisted workflows.</p></div></article>
+<article class="job"><canvas data-len="0.66" data-ripe="0.35" aria-hidden="true"></canvas><div class="row"><div><h3>Viasat</h3><p class="when">Senior software engineer II, 2022 to 2025</p></div><p class="fig">No more downtime from expired certificates</p><p>Designed secret management and over-the-air updates for edge servers behind satellite internet. Won 11 Viasat Stars awards.</p></div></article>
+<article class="job"><canvas data-len="0.21" data-ripe="0.65" aria-hidden="true"></canvas><div class="row"><div><h3>Trimble</h3><p class="when">Software engineer II, 2021 to 2022</p></div><p class="fig">Millions of requests a day</p><p>Wrote reactive entitlement services in Vert.x and RxJava, and automated their releases on AWS.</p></div></article>
+<article class="job"><canvas data-len="1" data-ripe="1" aria-hidden="true"></canvas><div class="row"><div><h3>Temenos</h3><p class="when">Senior software engineer, 2016 to 2021</p></div><p class="fig">Bank accounts opened in under two minutes</p><p>Built onboarding and loan services for digital banks, with simulations in under 500 ms. Went on site for go-lives at four banks.</p></div></article>
+</section>
+<section class="barn" id="skills"><div class="in pad"><h2>What I work with</h2><div><h3>Applied AI</h3><p>RAG, agents, MCP servers, OpenSearch vectors, Claude and Koog</p></div><div><h3>Distributed systems</h3><p>Microservices, event-driven and serverless design in Java, Python and Go</p></div><div><h3>Cloud and data</h3><p>AWS, Docker, Kubernetes, PostgreSQL, DynamoDB and MongoDB</p></div><div><h3>Leading teams</h3><p>50+ technical interviews, mentoring, and architecture from first sketch to rollout</p></div></div></section>
+</main>
+<footer class="end" id="contact"><div class="in pad"><div class="pic"><img src="../profile.png" alt="Anbuvenkatesh by the water"></div><div><h2>Good weather for a conversation</h2><p>Write to me about new roles, hard distributed-systems problems or applied AI projects.</p><div class="links"><a href="mailto:anbuvenkatesh.a@outlook.com">Email me</a><a href="https://www.linkedin.com/in/anbuvenkatesh">LinkedIn</a><a href="https://github.com/aanbuvenkatesh">GitHub</a></div></div></div></footer>
+</div>
+
+<script>
+(()=>{const root=document.querySelector('.page');const self={stops:[]};
+const mq = matchMedia('(prefers-reduced-motion: reduce)'), hero = root.querySelector('.field'), cv = hero.querySelector('.back'), ctx = cv.getContext('2d');
+const words = [...root.querySelectorAll('.lead h1 span')], R = (() => { let n = 7; return () => { n = (n * 16807) % 2147483647; return n / 2147483647; }; })();
+let W = 0, H = 0, clock = 2.4, last = 0, raf = 0, wx = [], mx = -9999, mv = 0, lx = 0, air = 0, top = 0, py = null;
+// one wind for the whole page: slow gusts travelling left to right, plus whatever the pointer stirs up
+const gust = (x, t) => { const a = Math.sin(x * .0042 - t * 1.05), b = Math.sin(x * .0017 - t * .62 + 1.3), c = Math.sin(x * .013 - t * 2.3); return Math.max(0, .34 + .36 * a * (.6 + .4 * b) + .24 * b + .07 * c) + air; };
+const stir = (x) => mv * Math.exp(-((x - mx) ** 2) / 26000);
+const lerp = (a, b, k) => a + (b - a) * k, hex = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
+const leadEl = root.querySelector('.lead'); const horizon = () => Math.max(H * (W < 700 ? .62 : .6), leadEl.offsetTop + leadEl.offsetHeight + 114);
+const palm = (x, y, s, c) => { const w = gust(x, clock) * 7 + stir(x) * 5; ctx.strokeStyle = c; ctx.lineCap = 'round'; ctx.lineWidth = 3.2 * s; const tx = x + 8 * s + w * s, ty = y - 84 * s; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 1, y - 44 * s, tx, ty); ctx.stroke(); ctx.lineWidth = 2.8 * s; for (const [a, b] of [[-30, 12], [-29, -7], [-13, -22], [12, -23], [30, -10], [34, 9], [16, 20], [-13, 21]]) { ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(tx + a * .55 * s, ty + (b - 13) * .75 * s, tx + (a + w * 1.2) * s, ty + b * s); ctx.stroke(); } };
+// the field is real geometry on the graphics chip: every blade is bent by the wind in the shader
+const gc = hero.querySelector('.grass'), gl = gc.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+const VS = `precision highp float; attribute vec4 a; attribute vec4 b; uniform vec2 res; uniform float t, air, mx, mv, oy, sy; varying vec3 c;
+float gust(float x){ float p=sin(x*.0042-t*1.05), q=sin(x*.0017-t*.62+1.3), r=sin(x*.013-t*2.3); return max(0.,.34+.36*p*(.6+.4*q)+.24*q+.07*r)+air; }
+void main(){ float k=b.y, z=b.x, s=b.z, side=sign(b.w), h=a.z; bool ear=abs(b.w)>2.; float d=a.x+a.y*.7-mx; float w=gust(a.x+a.y*.7)+mv*exp(-(d*d)/26000.);
+ float bend=clamp((a.w*.4+w*(.6+z*.24))*mix(.55,.8,k),-.6,1.15); float u=ear?1.:s; vec2 p=vec2(a.x+h*bend*u*u, a.y-sy*.24*k*k-h*u*(1.-bend*bend*.28*u));
+ float tone=clamp(w*.8+z*.34-.08,0.,1.);
+ if(ear){ float q=min(h*.3,30.); vec2 c1=vec2(q*.4,-q*.36), e=vec2(q*(.75+w*.3),q*.5); p+=2.*(1.-s)*s*c1+s*s*e; vec2 dv=2.*(1.-s)*c1+2.*s*(e-c1); vec2 n=normalize(vec2(-dv.y,dv.x)+1e-4); p+=n*side*mix(.9,2.9,k)*sqrt(max(0.,1.-pow(abs(s*2.-1.),3.))); c=mix(vec3(.86,.67,.18),vec3(1.,.87,.42),clamp(tone*.8+s*.2,0.,1.)); }
+ else { p.x+=side*mix(.95,3.6,k)*(1.-pow(s,1.6)); vec3 lo=mix(vec3(.54,.72,.29),vec3(.10,.37,.17),k), hi=mix(vec3(.86,.91,.52),vec3(.64,.82,.31),k); c=mix(lo,hi,tone)*mix(.62+.3*(1.-k),1.,s); }
+ p.y-=oy; gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.); }`;
+let prog = null, uni = {}, count = 0, buf = null, oy = 0;
+if (gl) { const sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); return o; }; prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float; varying vec3 c; void main(){ gl_FragColor=vec4(c,1.); }')); gl.linkProgram(prog); if (gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl.useProgram(prog); buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); ['a', 'b'].forEach((n, i) => { const l = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, i * 16); }); ['res', 't', 'air', 'mx', 'mv', 'oy', 'sy'].forEach((n) => { uni[n] = gl.getUniformLocation(prog, n); }); } else prog = null; }
+const plant = () => { if (!prog) return; const h0 = horizon(), rows = 24, v = [], wait = []; oy = h0 - 30; const small = W < 700;
+  const push = (x, y, h, lean, z, k, ear) => { const n = ear ? 5 : k > .3 ? 4 : 2, m = ear ? 3 : 1, at = (s, d) => v.push(x, y, h, lean, z, k, s, d * m); for (let i = 0; i < n; i++) { const p = i / n, q = (i + 1) / n; at(p, -1); at(p, 1); at(q, 1); if (ear || i < n - 1) { at(p, -1); at(q, 1); at(q, -1); } } };
+  for (let r = 0; r < rows; r++) { const k = r / (rows - 1), y = h0 + 8 + (H * 1.24 - h0) * Math.pow(k, 1.55), h = lerp(17, H * (small ? .2 : .26), Math.pow(k, 1.2)), gap = lerp(4.2, 9, k), ears = []; for (let x = -h * .9; x < W + 20; x += gap * (.5 + R())) { const ear = k > .1 && k < .82 && R() < .028, q = h * (ear ? 1.02 : .62 + R() * .38), z = R(), l = (R() - .5) * .6, yy = y + (R() - .5) * h * .12; push(x, yy, q, l, z, k, false); if (ear) ears.push([x, yy, q, l, z, k, true]); } wait.push(ears); if (r > 1) wait[r - 2].forEach((e) => push(...e)); }
+  const d = Math.min(small ? 2 : 1.5, devicePixelRatio || 1), gh = H - oy; gc.style.top = oy + 'px'; gc.style.height = gh + 'px'; gc.width = W * d; gc.height = gh * d; gl.viewport(0, 0, gc.width, gc.height); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); count = v.length / 8; gl.uniform2f(uni.res, W, gh); gl.uniform1f(uni.oy, oy); gl.clearColor(0, 0, 0, 0); };
+const grow = (y) => { if (!prog) return; gl.uniform1f(uni.t, clock); gl.uniform1f(uni.air, air); gl.uniform1f(uni.mx, mx); gl.uniform1f(uni.mv, mv); gl.uniform1f(uni.sy, y); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, count); };
+const drawBlades = (g, row, wd, tones, time, amp, head, off = 0, grow = 1, step = 1) => { const paths = tones.map(() => new Path2D()), heads = new Path2D(); for (let n = 0; n < row.length; n += step) { const [x, y0, h0, lean, z, ear] = row[n], y = y0 + off, h = h0 * (ear ? 1.22 : 1) * grow; const w = gust(x + y * .7, time) + stir(x), b = (lean * .35 + w * (.62 + z * .22)) * amp, tx = x + h * b, ty = y - h * (1 - b * b * .28), i = Math.min(tones.length - 1, Math.max(0, Math.floor((w * .85 + z * .3) * tones.length * .82))); const p = paths[i]; p.moveTo(x - wd, y); p.quadraticCurveTo(x - wd * .6 + h * b * .12, y - h * .55, tx, ty); p.quadraticCurveTo(x + wd + h * b * .2, y - h * .5, x + wd, y); if (ear && head) { const q = Math.min(h, 90) * .3; heads.moveTo(tx - q * .3 * b, ty + q * .3); heads.quadraticCurveTo(tx + q * .25, ty - q * .3, tx + q * (.55 + w * .3), ty + q * .45); } } paths.forEach((p, i) => { g.fillStyle = tones[i]; g.fill(p); }); if (head) { g.strokeStyle = head; g.lineWidth = Math.max(1.8, wd * 1.5); g.lineCap = 'round'; g.stroke(heads); } };
+const paint = () => { const h0 = horizon(); const sky = ctx.createLinearGradient(0, 0, 0, h0); sky.addColorStop(0, '#ffffff'); sky.addColorStop(.55, '#ffffff'); sky.addColorStop(1, '#fbe7a6'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, h0 + 2);
+  for (const [amp, base, c, f, o] of [[74, 26, '#cfdcae', .0032, .6], [46, 14, '#a9c58c', .0058, 2.4]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, h0 + 4); for (let x = 0; x <= W + 12; x += 12) ctx.lineTo(x, h0 - base - amp * Math.max(0, .5 + .5 * Math.sin(x * f + o) * Math.cos(x * f * .43 + o)) * Math.min(1, W / 1000)); ctx.lineTo(W, h0 + 4); ctx.fill(); }
+  const s = Math.min(1, W / 1100) * .4 + .5; for (const [u, k] of [[.035, .8], [.075, 1.05], [.1, .7], [.62, .7], [.86, 1], [.895, 1.25], [.93, .85], [.975, 1.1]]) palm(u * W, h0 + 8, s * k, '#4c7a44');
+  ctx.fillStyle = '#6f9c4a'; ctx.fillRect(0, h0 - 2, W, 10); const gr = ctx.createLinearGradient(0, h0, 0, H); gr.addColorStop(0, '#9cc255'); gr.addColorStop(1, '#1d5a2a'); ctx.fillStyle = gr; ctx.fillRect(0, h0 + 6, W, H);
+  const y = Math.min(H, Math.max(0, top));
+  grow(y); };
+const hex2 = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); };
+const lean = () => words.forEach((w, i) => { const g = mq.matches ? 0 : gust(wx[i] || 0, clock) + stir(wx[i] || 0) * .8; w.style.transform = `skewX(${(-Math.min(1.2, g) * 11).toFixed(2)}deg)`; });
+const strips = [...root.querySelectorAll('.job canvas')].map((c) => ({ c, g: c.getContext('2d'), len: +c.dataset.len, ripe: +c.dataset.ripe, row: [], w: 0, h: 0, on: false, grow: 1 }));
+const paintStrip = (s) => { s.g.clearRect(0, 0, s.w, s.h); const a = hex2('#4f9b3c', '#c08a14', s.ripe), b = hex2('#a8d45c', '#f4d058', s.ripe), tones = [0, 1, 2, 3].map((i) => hex(a, b, i / 3)); drawBlades(s.g, s.row, 2, tones, clock, .62, s.ripe > .5 ? '#d9a21c' : null, 0, s.grow, 1); };
+const fit = (c, g) => { const d = Math.min(1.5, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); return [w, h]; };
+const size = () => { [W, H] = fit(cv, ctx); plant(); const o = cv.getBoundingClientRect().left; words.forEach((w) => { w.style.transform = 'none'; }); wx = words.map((w) => { const r = w.getBoundingClientRect(); return r.left - o + r.width / 2; }); strips.forEach((s) => { [s.w, s.h] = fit(s.c, s.g); s.row = []; const top2 = lerp(.5, .78, Math.min(1, s.ripe * 1.6)); for (let x = 3; x < s.len * s.w - 6; x += 3 + R() * 4.5) s.row.push([x, s.h, s.h * top2 * (.7 + R() * .35), (R() - .5) * .5, R(), R() < .45]); paintStrip(s); }); paint(); lean(); };
+let heroOn = true;
+// scrolling is wind: speed adds a gust, position grows each strip; both are eased and reversible
+const sense = (dt) => { const r = cv.getBoundingClientRect().top; if (py === null) py = r; const v = dt > 0 ? (py - r) / dt : 0; py = r; const want = Math.min(.5, Math.abs(v) / 3200); air += (want - air) * (1 - Math.exp(-dt * (want > air ? 5 : 1.4))); top += (-r - top) * (1 - Math.exp(-dt * 14)); strips.forEach((s) => { if (s.on) { const g = ripen(s); s.grow += (g - s.grow) * (1 - Math.exp(-dt * 8)); } }); };
+const ripen = (s) => { if (mq.matches || innerHeight > 1900) return 1; const b = s.c.getBoundingClientRect().bottom, k = Math.max(0, Math.min(1, (innerHeight * 1.02 - b) / (innerHeight * .34))); return .12 + .88 * k * k * (3 - 2 * k); };
+const tick = (t) => { raf = 0; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; clock += dt; mv *= Math.exp(-dt * 1.6); sense(dt); if (heroOn) { paint(); lean(); } strips.forEach((s) => s.on && paintStrip(s)); go(); };
+const go = () => { if (!raf && !mq.matches && (heroOn || strips.some((s) => s.on))) raf = requestAnimationFrame(tick); };
+const move = (e) => { const x = e.clientX - cv.getBoundingClientRect().left, v = x - lx; lx = x; mx = x; mv = Math.max(-.9, Math.min(.9, mv + Math.max(-60, Math.min(60, v)) * .006)); }; root.addEventListener('pointermove', move);
+const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.target === cv) heroOn = e.isIntersecting; else strips.find((s) => s.c === e.target).on = e.isIntersecting; }); last = 0; go(); }); io.observe(cv); strips.forEach((s) => io.observe(s.c));
+const ro = new ResizeObserver(size); ro.observe(cv); if (document.fonts) document.fonts.ready.then(size);
+const onmq = () => { lean(); go(); }; mq.addEventListener('change', onmq); size(); strips.forEach((s) => { s.grow = ripen(s); paintStrip(s); }); go();
+self.stops.push(() => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); mq.removeEventListener('change', onmq); if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } });
+
+})();
+</script></body></html>
