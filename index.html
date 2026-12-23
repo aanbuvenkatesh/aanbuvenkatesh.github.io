@@ -32,6 +32,7 @@
                 <li><a href="#education" class="nav-link">Education</a></li>
                 <li><a href="#achievements" class="nav-link">Achievements</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="nav-indicator" id="nav-indicator" aria-hidden="true"></li>
             </ul>
             <div class="theme-toggle" id="theme-toggle">
                 <i class="fas fa-moon" id="theme-icon"></i>
@@ -46,11 +47,12 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-flex">
+        <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="hero-flex" id="hero-flex">
             <div class="hero-content left-align">
                 <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-title">Anbuvenkatesh</h1>
-                <h2 class="hero-subtitle">Software Engineer</h2>
+                <h1 class="hero-title"><span>Anbuvenkatesh</span></h1>
+                <h2 class="hero-subtitle">Senior Software Engineer and Team Lead</h2>
                 <p class="hero-description">
                     <span class="experience-years"></span> years of experience in architecting and building high
                     performant distributed microservices and an AI Enthusiast.
@@ -61,11 +63,11 @@
                             style="margin-right:8px;"></i>Resume</a>
                 </div>
                 <div class="hero-mobile-contacts">
-                    <a href="https://www.linkedin.com/in/anbuvenkatesh" target="_blank"><i
+                    <a aria-label="LinkedIn" href="https://www.linkedin.com/in/anbuvenkatesh" target="_blank"><i
                             class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/aanbuvenkatesh" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="mailto:anbuvenkatesh.a@outlook.com"><i class="fas fa-envelope"></i></a>
-                    <a href="tel:+919944183012"><i class="fas fa-phone"></i></a>
+                    <a aria-label="GitHub" href="https://github.com/aanbuvenkatesh" target="_blank"><i class="fab fa-github"></i></a>
+                    <a aria-label="Email" href="mailto:anbuvenkatesh.a@outlook.com"><i class="fas fa-envelope"></i></a>
+                    <a aria-label="Phone" href="tel:+919944183012"><i class="fas fa-phone"></i></a>
                 </div>
             </div>
             <div class="hero-profile-card">
@@ -228,7 +230,43 @@
     <section id="experience" class="section">
         <div class="container">
             <h2 class="section-title">Work Experience</h2>
-            <div class="experience-grid">
+            <div class="experience-grid" id="experience-grid">
+                <span class="timeline-fill" id="timeline-fill" aria-hidden="true"></span>
+                <!-- Toast -->
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div class="company-info">
+                            <h3>Senior Software Engineer, Security Champion</h3>
+                            <h4>Toast Tab India Private Limited</h4>
+                        </div>
+                        <span class="experience-duration">Sep 2025 – Present</span>
+                    </div>
+                    <div class="experience-content">
+                        <div class="experience-highlights">
+                            <div class="highlight-item">
+                                <i class="fas fa-database"></i>
+                                <span>Optimized MS-SQL server performance, reducing database load from over 80% to under 40%
+                                    during peak production hours.</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-robot"></i>
+                                <span>Engineered and integrated LLM-assisted workflows, decreasing average customer
+                                    onboarding time by about 50%.</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-search"></i>
+                                <span>Architected the core vector embedding pipeline for OpenSearch, enabling semantic and
+                                    natural language search and laying the groundwork for an agentic AI platform.</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fas fa-users"></i>
+                                <span>Led a team of 8 and conducted the technical evaluation round for 50+ candidates,
+                                    partnering with hiring managers.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- VIASAT -->
                 <div class="experience-card">
                     <div class="experience-header">
@@ -236,7 +274,7 @@
                             <h3>Senior Software Engineer II</h3>
                             <h4>VIASAT India Private Limited</h4>
                         </div>
-                        <span class="experience-duration">Apr 2022 – Present</span>
+                        <span class="experience-duration">Apr 2022 – Sep 2025</span>
                     </div>
                     <div class="experience-content">
                         <div class="experience-highlights">
@@ -601,7 +639,7 @@
                     <div class="contact-card">
                         <i class="fas fa-envelope"></i>
                         <h3>Email</h3>
-                        <a href="mailto:anbuvenkatesh.a@outlook.com">anbuvenkatesh.a@outlook.com</a>
+                        <a href="mailto:anbuvenkatesh.a@outlook.com">anbuvenkatesh.a@<wbr>outlook.com</a>
                     </div>
                     <div class="contact-card">
                         <i class="fas fa-phone"></i>
