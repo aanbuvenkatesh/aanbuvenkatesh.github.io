@@ -60,12 +60,44 @@
     if (!bar.contains(event.target)) setMenu(false);
   });
 
+  /* Tint: the page's pale colour blends from one section to the next */
+  const tint = $('#tint');
+  const tinted = $$('[data-scene]').map(element => ({ element, viz: element.querySelector('.viz') }));
+  let tintNow = '';
+
+  function readTints() {
+    tinted.forEach(section => {
+      const hex = getComputedStyle(section.element).getPropertyValue('--tint').trim();
+      section.rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    });
+    tintNow = '';
+  }
+
+  function paintTint(top) {
+    let i = 0;
+    while (i < tinted.length - 1 && tinted[i + 1].top - top < view * 0.85) i++;
+    let rgb = tinted[i].rgb;
+    if (i) {
+      const travel = Math.min(1, Math.max(0, (0.85 - (tinted[i].top - top) / view) / 0.7));
+      const amount = travel * travel * (3 - 2 * travel);
+      rgb = tinted[i - 1].rgb.map((value, n) => Math.round(value + (rgb[n] - value) * amount));
+    }
+    const colour = `rgb(${rgb.join(' ')})`;
+    if (colour === tintNow) return;
+    tintNow = colour;
+    tint.style.backgroundColor = colour;
+    // On phones the picture is a solid panel that the words slide under
+    if (innerWidth <= 800) tinted.forEach(section => { if (section.viz) section.viz.style.setProperty('--bg', colour); });
+  }
+
   /* Scroll: positions are measured on resize, so each frame only does arithmetic */
   let tops = [], statementTop = 0, statementHeight = 0, view = innerHeight, queued = false;
 
   function measure() {
     view = innerHeight;
     tops = targets.map(target => target.getBoundingClientRect().top + scrollY);
+    tinted.forEach(section => { section.top = section.element.getBoundingClientRect().top + scrollY; });
+    tintNow = '';
     const box = statement.getBoundingClientRect();
     statementTop = box.top + scrollY;
     statementHeight = box.height;
@@ -76,6 +108,7 @@
   function update() {
     queued = false;
     const top = scrollY;
+    paintTint(top);
     let index = -1;
     tops.forEach((value, i) => { if (value <= top + view * 0.45) index = i; });
     if (top + view >= root.scrollHeight - 4) index = tops.length - 1;
@@ -91,7 +124,7 @@
         const amount = Math.min(1, Math.max(0, (read - i) / 6));
         if (span.amount === amount) return;
         span.amount = amount;
-        span.style.setProperty('--o', 0.16 + amount * 0.84);
+        span.style.setProperty('--o', 0.26 + amount * 0.74);
       });
     }
   }
@@ -121,7 +154,9 @@
     const dark = root.classList.contains('dark');
     theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     theme.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    $('meta[name="theme-color"]').content = dark ? '#0a0a0b' : '#ffffff';
+    readTints();
+    paintTint(scrollY);
+    $('meta[name="theme-color"]').content = dark ? '#0a0a0b' : '#e8effb';
     dispatchEvent(new Event('themechange'));
   }
   theme.addEventListener('click', () => {
@@ -131,6 +166,7 @@
   });
 
   fitName();
+  readTints();
   measure();
   paintTheme();
   let width = innerWidth;

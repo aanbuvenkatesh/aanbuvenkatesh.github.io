@@ -62,7 +62,7 @@
       const tone = parseInt(TONES[i], 36) / 35;
       if (!tone) continue;
       // Dark dots draw the shadows; light dots draw the highlights
-      const amount = lightDots ? Math.max(0.2, Math.min(1, Math.pow(1 - tone, 0.6) * 1.1)) : tone;
+      const amount = lightDots ? Math.max(0.2, Math.min(1, Math.pow(1 - tone, 0.6) * 1.1)) : Math.max(0.36, Math.pow(tone, 0.72));
       dots.push([((i % FACE) + 0.5) / FACE * 2 - 1, (Math.floor(i / FACE) + 0.5) / FACE * 2 - 1, 0, 0, amount * 1.08 * 2 / FACE]);
     }
     return dots;
@@ -207,8 +207,13 @@
   uniform vec2 uProgress;           // how far through each scene
   uniform ivec2 uMode;
   uniform vec3 uMouse;              // x, y, strength
+  uniform float uPaper;             // 1 on a white page, 0 on a black one
   uniform vec3 uInk[4];             // two colours for each of the two scenes
   out vec4 vInk;
+
+  // Dark dots on white look thinner than light dots on black, so paper gets bigger, more solid ones
+  float grow(float amount) { return 1.0 + uPaper * amount; }
+  float solid(float alpha) { return pow(alpha, 1.0 - 0.45 * uPaper); }
 
   // Returns x, y, radius in css px, and alpha. tint runs from the first colour to the second.
   vec4 place(int mode, vec4 p, vec2 q, vec3 pose, float progress, out float tint) {
@@ -225,13 +230,13 @@
         float x = p.x * cos(turn) + p.z * sin(turn), z = p.z * cos(turn) - p.x * sin(turn);
         at = vec2(x, p.y * 0.94 + z * 0.34);
         float depth = (z * 0.94 - p.y * 0.34) / 0.66;
-        alpha = smoothstep(-0.5, 0.9, depth) * 0.85 + 0.08; size *= 0.75 + 0.45 * smoothstep(-1.0, 1.0, depth);
+        alpha = smoothstep(-0.5, 0.9, depth) * 0.85 + 0.08; size *= (0.75 + 0.45 * smoothstep(-1.0, 1.0, depth)) * grow(0.5);
       } else {
         float turn = uTime * 0.45 + progress * 2.6 - p.x;
         vec3 o = vec3(cos(turn) * p.y, p.z, sin(turn) * p.y);
         at = vec2(o.x * 0.94 - (o.z * 0.36 + o.y) * 0.34, o.x * 0.34 + (o.z * 0.36 + o.y) * 0.94);
         float hidden = o.z < 0.0 && length(at) < 0.66 ? 0.0 : 1.0;
-        alpha = hidden * (2.0 - p.w) * 0.95 + 0.0;
+        alpha = hidden * (2.0 - p.w) * 0.95; size *= grow(0.25);
       }
     } else if (mode == 3) {
       float x = fract((p.x + 1.0) * 0.5 + uTime * 0.09 * p.z) * 2.0 - 1.0;
@@ -239,21 +244,21 @@
       at = vec2(x, p.y * mix(0.34, 0.98, open));
       float through = smoothstep(-0.03, 0.03, x);
       alpha = mix(0.38, 1.0, through) * smoothstep(1.0, 0.86, abs(x));
-      size *= mix(0.75, 1.25, through); tint = through;
+      size *= mix(0.75, 1.25, through) * grow(0.4); tint = through;
     } else if (mode == 4) {
       float lit = smoothstep(-0.006, 0.006, mix(0.12, 0.93, smoothstep(0.0, 0.8, progress)) - p.w);
       alpha = mix(0.4, 1.0, lit); size *= mix(0.55, 1.0, lit); tint = 1.0 - lit;
     } else if (mode == 5) {
       tint = p.x * 0.5 + 0.5;
-      return vec4((p.xy * 0.5 + 0.5) * uView, 1.5, 0.5);
+      return vec4((p.xy * 0.5 + 0.5) * uView, 1.5 * grow(0.25), solid(0.5));
     } else if (mode == 6) {
       tint = smoothstep(-0.9, 0.9, p.x);
       float near = p.z, depth = 1.0 / mix(2.6, 0.72, near);
       float lift = sin(p.x * 5.0 + uTime * 0.7 + near * 4.0) * 0.5 + sin(p.x * 2.3 - uTime * 0.45 + near * 7.0) * 0.5;
       vec2 s = vec2(0.5 + p.x * depth * 0.95, 0.66 + near * 0.26 - lift * 0.055 * depth);
-      return vec4(s * uView, mix(0.9, 3.0, near) * max(uView.x / 1440.0, 0.62), mix(0.2, 1.0, near));
+      return vec4(s * uView, mix(0.9, 3.0, near) * max(uView.x / 1440.0, 0.62) * grow(0.35), solid(mix(0.2, 1.0, near)));
     }
-    return vec4(pose.xy + at * pose.z, size * pose.z * 0.5, alpha);
+    return vec4(pose.xy + at * pose.z, size * pose.z * 0.5, mode == 1 || mode == 4 ? alpha : solid(alpha));
   }
 
   void main() {
@@ -429,6 +434,7 @@
     gl.uniform1f(u.uDpr, ratio);
     gl.uniform1f(u.uTime, clock);
     gl.uniform1f(u.uIntro, intro);
+    gl.uniform1f(u.uPaper, document.documentElement.classList.contains('dark') ? 0 : 1);
     gl.uniform1f(u.uMix, position - from);
     gl.uniform3fv(u.uPoseA, poseOf(a));
     gl.uniform3fv(u.uPoseB, poseOf(b));
