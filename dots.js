@@ -271,9 +271,10 @@
     s.xy += vec2(cos(ang), sin(ang)) * (1.0 - g) * uView.y * (0.12 + 0.3 * fract(a1.y * 17.0));
     s.w *= g;
 
-    // The dots swell gently under the cursor, like glass
+    // The dots swell gently under the cursor, like glass. Portraits are left undistorted.
     vec2 away = s.xy - uMouse.xy;
-    s.xy += away * uMouse.z * 0.3 * exp(-dot(away, away) / 9000.0);
+    float swell = mix(uMode.x == 0 ? 0.0 : 0.3, uMode.y == 0 ? 0.0 : 0.3, t);
+    s.xy += away * uMouse.z * swell * exp(-dot(away, away) / 9000.0);
 
     gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
     float px = s.z * 2.0 * uDpr;
