@@ -62,7 +62,7 @@
       const tone = parseInt(TONES[i], 36) / 35;
       if (!tone) continue;
       // Dark dots draw the shadows; light dots draw the highlights
-      const amount = lightDots ? Math.max(0.2, Math.min(1, Math.pow(1 - tone, 0.6) * 1.1)) : tone;
+      const amount = lightDots ? Math.max(0.2, Math.min(1, Math.pow(1 - tone, 0.6) * 1.1)) : Math.max(0.36, Math.pow(tone, 0.72));
       dots.push([((i % FACE) + 0.5) / FACE * 2 - 1, (Math.floor(i / FACE) + 0.5) / FACE * 2 - 1, 0, 0, amount * 1.08 * 2 / FACE]);
     }
     return dots;
@@ -207,8 +207,14 @@
   uniform vec2 uProgress;           // how far through each scene
   uniform ivec2 uMode;
   uniform vec3 uMouse;              // x, y, strength
+  uniform vec4 uWords;              // on phones: top and bottom of the words of both scenes, in css px
+  uniform float uPaper;             // 1 on a white page, 0 on a black one
   uniform vec3 uInk[4];             // two colours for each of the two scenes
   out vec4 vInk;
+
+  // Dark dots on white look thinner than light dots on black, so paper gets bigger, more solid ones
+  float grow(float amount) { return 1.0 + uPaper * amount; }
+  float solid(float alpha) { return pow(alpha, 1.0 - 0.45 * uPaper); }
 
   // Returns x, y, radius in css px, and alpha. tint runs from the first colour to the second.
   vec4 place(int mode, vec4 p, vec2 q, vec3 pose, float progress, out float tint) {
@@ -225,13 +231,13 @@
         float x = p.x * cos(turn) + p.z * sin(turn), z = p.z * cos(turn) - p.x * sin(turn);
         at = vec2(x, p.y * 0.94 + z * 0.34);
         float depth = (z * 0.94 - p.y * 0.34) / 0.66;
-        alpha = smoothstep(-0.5, 0.9, depth) * 0.85 + 0.08; size *= 0.75 + 0.45 * smoothstep(-1.0, 1.0, depth);
+        alpha = smoothstep(-0.5, 0.9, depth) * 0.85 + 0.08; size *= (0.75 + 0.45 * smoothstep(-1.0, 1.0, depth)) * grow(0.5);
       } else {
         float turn = uTime * 0.45 + progress * 2.6 - p.x;
         vec3 o = vec3(cos(turn) * p.y, p.z, sin(turn) * p.y);
         at = vec2(o.x * 0.94 - (o.z * 0.36 + o.y) * 0.34, o.x * 0.34 + (o.z * 0.36 + o.y) * 0.94);
         float hidden = o.z < 0.0 && length(at) < 0.66 ? 0.0 : 1.0;
-        alpha = hidden * (2.0 - p.w) * 0.95 + 0.0;
+        alpha = hidden * (2.0 - p.w) * 0.95; size *= grow(0.25);
       }
     } else if (mode == 3) {
       float x = fract((p.x + 1.0) * 0.5 + uTime * 0.09 * p.z) * 2.0 - 1.0;
@@ -239,21 +245,26 @@
       at = vec2(x, p.y * mix(0.34, 0.98, open));
       float through = smoothstep(-0.03, 0.03, x);
       alpha = mix(0.38, 1.0, through) * smoothstep(1.0, 0.86, abs(x));
-      size *= mix(0.75, 1.25, through); tint = through;
+      size *= mix(0.75, 1.25, through) * grow(0.4); tint = through;
     } else if (mode == 4) {
       float lit = smoothstep(-0.006, 0.006, mix(0.12, 0.93, smoothstep(0.0, 0.8, progress)) - p.w);
       alpha = mix(0.4, 1.0, lit); size *= mix(0.55, 1.0, lit); tint = 1.0 - lit;
     } else if (mode == 5) {
       tint = p.x * 0.5 + 0.5;
-      return vec4((p.xy * 0.5 + 0.5) * uView, 1.5, 0.5);
+      return vec4((p.xy * 0.5 + 0.5) * uView, 1.5 * grow(0.25), solid(0.5));
     } else if (mode == 6) {
       tint = smoothstep(-0.9, 0.9, p.x);
       float near = p.z, depth = 1.0 / mix(2.6, 0.72, near);
       float lift = sin(p.x * 5.0 + uTime * 0.7 + near * 4.0) * 0.5 + sin(p.x * 2.3 - uTime * 0.45 + near * 7.0) * 0.5;
       vec2 s = vec2(0.5 + p.x * depth * 0.95, 0.66 + near * 0.26 - lift * 0.055 * depth);
-      return vec4(s * uView, mix(0.9, 3.0, near) * max(uView.x / 1440.0, 0.62), mix(0.2, 1.0, near));
+      return vec4(s * uView, mix(0.9, 3.0, near) * max(uView.x / 1440.0, 0.62) * grow(0.35), solid(mix(0.2, 1.0, near)));
     }
-    return vec4(pose.xy + at * pose.z, size * pose.z * 0.5, alpha);
+    return vec4(pose.xy + at * pose.z, size * pose.z * 0.5, mode == 1 || mode == 4 ? alpha : solid(alpha));
+  }
+
+  // How far a height on screen lies behind some words, with soft ends
+  float behind(float y, vec2 words) {
+    return smoothstep(words.x - 70.0, words.x + 6.0, y) * (1.0 - smoothstep(words.y + 16.0, words.y + 90.0, y));
   }
 
   void main() {
@@ -281,6 +292,10 @@
     vec2 away = s.xy - uMouse.xy;
     float swell = mix(uMode.x == 0 ? 0.0 : 0.3, uMode.y == 0 ? 0.0 : 0.3, t);
     s.xy += away * uMouse.z * swell * exp(-dot(away, away) / 9000.0);
+
+    // The satellite's trail is hundreds of dots on top of each other, so it has to fade further
+    bool trail = (uMode.x == 2 && a0.w >= 1.0) || (uMode.y == 2 && b0.w >= 1.0);
+    s.w *= 1.0 - (trail ? 0.95 : mix(0.74, 0.84, uPaper)) * max(behind(s.y, uWords.xy), behind(s.y, uWords.zw));
 
     gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
     float px = s.z * 2.0 * uDpr;
@@ -325,7 +340,8 @@
   /* ---- Layout: measured on resize, never while scrolling ---- */
 
   const sections = Array.from(document.querySelectorAll('[data-scene]'), element => ({
-    element, scene: element.dataset.scene, viz: element.querySelector('.viz')
+    element, scene: element.dataset.scene, viz: element.querySelector('.viz'),
+    copy: element.querySelector('.copy'), label: element.querySelector('.dial-label')
   }));
   let width = 0, height = 0, ratio = 1, docked = false;
 
@@ -360,11 +376,21 @@
       section.height = box.height;
       if (!section.viz) return;
       const viz = section.viz.getBoundingClientRect();
-      const inset = docked ? 72 : 64, foot = docked ? 32 : 0; // clear the navigation bar and the copy
+      const inset = 64; // clear the navigation bar
       const isHero = section.scene === 'portrait';
-      const y = isHero ? viz.top + scrolled + viz.height / 2 : inset + (viz.height - inset - foot) / 2;
-      const room = Math.min(viz.width, isHero ? viz.height : viz.height - inset - foot);
-      section.pose = [viz.left + viz.width / 2, y, room / 2 * (isHero ? 1.04 : docked ? 1 : 0.84)];
+      if (docked && !isHero) {
+        // Phones: as wide as the window, just under the navigation bar
+        const size = Math.min(width * 0.92, height * 0.46);
+        section.pose = [width / 2, 76 + size / 2, size / 2];
+        const copy = section.copy.getBoundingClientRect(), style = getComputedStyle(section.copy);
+        section.words = [copy.top + scrolled + parseFloat(style.paddingTop), copy.bottom + scrolled - parseFloat(style.paddingBottom)];
+        return;
+      }
+      section.words = null;
+      if (section.label) section.label.style.opacity = '';
+      const y = isHero ? viz.top + scrolled + viz.height / 2 : inset + (viz.height - inset) / 2;
+      const room = Math.min(viz.width, isHero ? viz.height : viz.height - inset);
+      section.pose = [viz.left + viz.width / 2, y, room / 2 * (isHero ? 1.04 : 0.84)];
     });
     dirty = true;
   }
@@ -418,8 +444,16 @@
     const poseOf = section => {
       if (!section.pose) return [0, 0, 1];
       // The hero portrait leaves with the page; every other scene holds still
-      return section.scene === 'portrait' ? [section.pose[0], section.pose[1] - top, section.pose[2]] : section.pose;
+      if (section.scene === 'portrait') return [section.pose[0], section.pose[1] - top, section.pose[2]];
+      if (!section.words || section.scene === 'hello') return section.pose;
+      // On phones the picture settles into the middle of the screen as the words move over it
+      const settle = clamp01((top - section.top) / height / 0.7), ease = settle * settle * (3 - 2 * settle);
+      return [section.pose[0], section.pose[1] + (height * 0.52 - section.pose[1]) * ease, section.pose[2]];
     };
+    const wordsOf = section => section.words ? section.words.map(y => y - top) : [1e5, 2e5];
+    for (const section of [a, b]) {
+      if (section.label && section.words) section.label.style.opacity = 1 - clamp01((top - section.top) / height / 0.16);
+    }
     const progressOf = section => clamp01((top - section.top + height * 0.1) / Math.max(1, section.height - height));
 
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -429,6 +463,8 @@
     gl.uniform1f(u.uDpr, ratio);
     gl.uniform1f(u.uTime, clock);
     gl.uniform1f(u.uIntro, intro);
+    gl.uniform4f(u.uWords, ...wordsOf(a), ...wordsOf(b));
+    gl.uniform1f(u.uPaper, document.documentElement.classList.contains('dark') ? 0 : 1);
     gl.uniform1f(u.uMix, position - from);
     gl.uniform3fv(u.uPoseA, poseOf(a));
     gl.uniform3fv(u.uPoseB, poseOf(b));

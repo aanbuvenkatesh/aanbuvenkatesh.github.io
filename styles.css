@@ -1,15 +1,15 @@
 /* Design system: Swiss minimalism, driven by motion.
-   White or black page and type; colour lives only in the dots. Archivo for display, Space Grotesk for reading.
+   Pale tints or black, with the strong colour kept for the dots. Archivo for display, Space Grotesk for reading.
    Layers: section background, .copy 0, .viz 1, #dots 2, .over 3, nav 10. */
 
 :root {
   --ink: #0a0a0b;
   --bg: #fff;
   --fg: var(--ink);
-  --soft: #52525b;
-  --line: #d9d9de;
-  --card: #f4f4f5;
-  --chip: #fff;
+  --soft: #3f3f46;
+  --line: #c6c6ce;
+  --card: #fff;
+  --chip: #f0f0f4;
 
   --display: 'Archivo', 'Arial Narrow', sans-serif;
   --text: 'Space Grotesk', system-ui, sans-serif;
@@ -98,104 +98,124 @@ a {
   flex: none;
 }
 
-/* ---- Dot colours. The page stays white or black; only the dots change colour,
-   running from --dot-a to --dot-b within each section (dots.js). ---- */
+/* ---- Section colours. Dots run from --dot-a to --dot-b (dots.js). On a light page each
+   section also has a pale --tint, blended into the next while scrolling (script.js). ---- */
 #home {
-  --dot-a: #1f3a68;
-  --dot-b: #4470ad;
+  --tint: #e8effb;
+  --dot-a: #12336f;
+  --dot-b: #2563c9;
 }
 
 #about {
-  --dot-a: #0f766e;
-  --dot-b: #2f5fa8;
+  --tint: #e2f2ef;
+  --dot-a: #0b6b62;
+  --dot-b: #1d4fae;
 }
 
 #toast {
-  --dot-a: #c2472d;
-  --dot-b: #a98d86;
+  --tint: #fbeae4;
+  --dot-a: #c2381a;
+  --dot-b: #b08a80;
 }
 
 #viasat {
-  --dot-a: #2b59b8;
-  --dot-b: #c9770a;
+  --tint: #e5ebfb;
+  --dot-a: #1746b0;
+  --dot-b: #d46a00;
 }
 
 #trimble {
-  --dot-a: #5f8f99;
-  --dot-b: #0b6e85;
+  --tint: #e0f1f5;
+  --dot-a: #3b7f8e;
+  --dot-b: #005f78;
 }
 
 #temenos {
-  --dot-a: #1c7a4a;
-  --dot-b: #86a394;
+  --tint: #e3f3e9;
+  --dot-a: #0a6e3c;
+  --dot-b: #7f9f8c;
 }
 
 #skills {
-  --dot-a: #6d5bb5;
-  --dot-b: #9a5b9e;
+  --tint: #eee9fa;
+  --dot-a: #5a43b5;
+  --dot-b: #a0439f;
 }
 
 #awards {
-  --dot-a: #b4740f;
-  --dot-b: #bd4b2b;
+  --tint: #fbefd9;
+  --dot-a: #c47a00;
+  --dot-b: #c23a17;
 }
 
 #education {
-  --dot-a: #2f7f9e;
-  --dot-b: #4f6fb3;
+  --tint: #e2eef7;
+  --dot-a: #12708f;
+  --dot-b: #2f57b8;
 }
 
 #contact {
-  --dot-a: #46409f;
-  --dot-b: #94407f;
+  --tint: #f0e8f8;
+  --dot-a: #3a2fa8;
+  --dot-b: #a32a85;
 }
 
 .dark #home {
+  --tint: #0a0a0b;
   --dot-a: #8fb4ea;
   --dot-b: #dbe7fa;
 }
 
 .dark #about {
+  --tint: #0a0a0b;
   --dot-a: #4fc4b7;
   --dot-b: #7fa8ea;
 }
 
 .dark #toast {
+  --tint: #0a0a0b;
   --dot-a: #f08a6c;
   --dot-b: #8f6f67;
 }
 
 .dark #viasat {
+  --tint: #0a0a0b;
   --dot-a: #7ea6f2;
   --dot-b: #f3b64e;
 }
 
 .dark #trimble {
+  --tint: #0a0a0b;
   --dot-a: #4f8b98;
   --dot-b: #62cfe3;
 }
 
 .dark #temenos {
+  --tint: #0a0a0b;
   --dot-a: #62cc94;
   --dot-b: #587567;
 }
 
 .dark #skills {
+  --tint: #0a0a0b;
   --dot-a: #a99ae6;
   --dot-b: #d79ad9;
 }
 
 .dark #awards {
+  --tint: #0a0a0b;
   --dot-a: #f0be5c;
   --dot-b: #ee8a64;
 }
 
 .dark #education {
+  --tint: #0a0a0b;
   --dot-a: #7cc3dd;
   --dot-b: #97b0ea;
 }
 
 .dark #contact {
+  --tint: #0a0a0b;
   --dot-a: #aaa5f2;
   --dot-b: #e39acb;
 }
@@ -283,6 +303,18 @@ a {
 
 #toggle {
   display: none;
+}
+
+/* ---- Tint: one flat layer behind everything, so changing it never touches the page ---- */
+#tint {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  will-change: transform;
+}
+
+html:not(.js) [data-scene] {
+  background: var(--tint);
 }
 
 /* ---- Dots ---- */
@@ -599,42 +631,17 @@ h1 span {
   font-size: 1rem;
 }
 
-.c-lang,
-.c-ai {
-  grid-column: span 3;
-}
-
+.c-ai,
 .c-cloud {
   grid-column: span 4;
 }
 
+.c-lang,
 .c-data,
 .c-arch,
 .c-tools,
 .c-team {
   grid-column: span 2;
-}
-
-.bento .c-lang {
-  background: var(--fg);
-  color: var(--bg);
-}
-
-.c-lang {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.c-lang ul {
-  gap: 0 clamp(16px, 2vw, 30px);
-}
-
-.c-lang li {
-  background: none;
-  padding: 0;
-  font: 900 clamp(3.25rem, 6.6vw, 6.5rem)/0.95 var(--display);
-  font-stretch: 62%;
 }
 
 /* ---- Awards ---- */
@@ -849,14 +856,6 @@ details p {
     grid-column: span 5;
   }
 
-  .c-lang ul {
-    gap: 0 14px;
-  }
-
-  .c-lang li {
-    font-size: clamp(2.6rem, 5.6vw, 4rem);
-  }
-
   .bar a {
     padding: 0 12px;
   }
@@ -944,28 +943,40 @@ details p {
     padding-block: 20vh 34vh;
   }
 
+  /* The picture fills the screen behind the words. It opens each section in full,
+     then dots.js softens it wherever the words pass over it. */
   .chapter,
   .awards,
   .contact {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .chapter .viz,
+  .chapter:nth-of-type(even) .viz,
   .awards .viz,
   .contact .viz {
-    height: 44vh;
-    height: 44svh;
-    background: linear-gradient(var(--bg) calc(100% - 20px), transparent);
-    margin-bottom: 8px;
+    grid-area: 1 / 1;
+    height: 100vh;
+    height: 100svh;
   }
 
   .chapter .copy,
   .chapter:nth-of-type(even) .copy,
   .awards .copy,
   .contact .copy {
-    padding: 0 var(--gutter);
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 3;
+    padding: 96px var(--gutter) 0;
     min-height: 0;
     display: block;
+  }
+
+  .dots-on .chapter .copy,
+  .dots-on .chapter:nth-of-type(even) .copy,
+  .dots-on .awards .copy,
+  .dots-on .contact .copy {
+    padding-top: calc(76px + 0.73 * min(92vw, 46vh)); /* the title overlaps the foot of the picture */
   }
 
   .chapter header {
@@ -992,16 +1003,23 @@ details p {
     padding: 20px 0;
   }
 
-  .awards .copy {
+  .dots-on .awards .copy {
     padding-bottom: 14vh;
   }
 
-  .contact .copy {
+  .dots-on .contact .copy {
     padding-bottom: 48px;
   }
 
+  /* Centred on the dial, which is as wide as the window */
   .dial-label {
-    padding: 72px 0 32px;
+    inset: 76px 0 auto;
+    height: min(92vw, 46vh);
+    padding: 0;
+  }
+
+  html:not(.dots-on) .dial-label {
+    display: none;
   }
 
   .dial-label span {
