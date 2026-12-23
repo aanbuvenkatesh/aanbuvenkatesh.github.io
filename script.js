@@ -35,95 +35,139 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
 
-    // Navbar scroll effect
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp01 = value => Math.min(1, Math.max(0, value));
+
+    // Everything that follows the scroll position, updated once per frame
     const navbar = document.getElementById('navbar');
-    let lastScrollTop = 0;
-
-    window.addEventListener('scroll', function() {
-        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        
-        if (scrollTop > lastScrollTop && scrollTop > 100) {
-            // Scrolling down
-            navbar.style.transform = 'translateY(-100%)';
-        } else {
-            // Scrolling up
-            navbar.style.transform = 'translateY(0)';
-        }
-        
-        lastScrollTop = scrollTop;
-
-        // Add/remove navbar background on scroll
-        const isDarkMode = document.body.classList.contains('dark-mode');
-        
-        if (scrollTop > 50) {
-            if (isDarkMode) {
-                navbar.style.setProperty('background', 'rgba(15, 23, 42, 0.98)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
-            } else {
-                navbar.style.setProperty('background', 'rgba(255, 255, 255, 0.98)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
-            }
-        } else {
-            if (isDarkMode) {
-                navbar.style.setProperty('background', 'rgba(15, 23, 42, 0.95)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.2)';
-            } else {
-                navbar.style.setProperty('background', 'rgba(255, 255, 255, 0.95)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-            }
-        }
-    });
-
-    // Active navigation highlighting
+    const heroFlex = document.getElementById('hero-flex');
+    const timeline = document.getElementById('experience-grid');
+    const timelineFill = document.getElementById('timeline-fill');
+    const experienceCards = timeline.querySelectorAll('.experience-card');
     const allSections = document.querySelectorAll('section[id]');
-    
-    function highlightActiveSection() {
-        let current = '';
-        const scrollPosition = window.scrollY + 100;
+    const indicator = document.getElementById('nav-indicator');
+    let lastScrollTop = window.scrollY;
+    let activeLink = null;
+    let frameRequested = false;
 
+    // Slide the shared underline to a link (indicator is 100px wide in CSS)
+    function moveIndicator(link) {
+        if (!link) return;
+        indicator.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth / 100})`;
+    }
+
+    function setActiveLink(link) {
+        if (link === activeLink) return;
+        if (activeLink) activeLink.classList.remove('active');
+        activeLink = link;
+        activeLink.classList.add('active');
+        moveIndicator(activeLink);
+    }
+
+    function updateOnScroll() {
+        frameRequested = false;
+        const scrollTop = window.scrollY;
+        const viewHeight = window.innerHeight;
+        const atEnd = scrollTop + viewHeight >= document.documentElement.scrollHeight - 2;
+
+        // Read positions first, then write styles
+        const timelineRect = timeline.getBoundingClientRect();
+        let current = allSections[0];
         allSections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                current = section.getAttribute('id');
-            }
+            if (section.offsetTop <= scrollTop + 100) current = section;
         });
+        if (atEnd) current = allSections[allSections.length - 1];
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
+        if (scrollTop !== lastScrollTop) {
+            const goingDown = scrollTop > lastScrollTop;
+            navbar.classList.toggle('tucked', goingDown && scrollTop > 100 && !navMenu.classList.contains('active'));
+            lastScrollTop = scrollTop;
+        }
+        navbar.classList.toggle('scrolled', scrollTop > 50);
+        setActiveLink(document.querySelector(`.nav-link[href="#${current.id}"]`));
+
+        // The hero fades and settles back as it leaves
+        if (!reduceMotion && scrollTop < viewHeight * 1.2) {
+            const leaving = clamp01(scrollTop / (viewHeight * 0.8));
+            heroFlex.style.opacity = 1 - leaving;
+            heroFlex.style.transform = `translateY(${leaving * 40}px) scale(${1 - leaving * 0.05})`;
+        }
+
+        // The timeline fills down to a point 60% of the way down the window
+        const reach = viewHeight * 0.6 - timelineRect.top;
+        const trackTop = timelineFill.offsetTop;
+        timelineFill.style.transform = `scaleY(${reduceMotion ? 1 : clamp01((reach - trackTop) / timelineFill.offsetHeight)})`;
+        experienceCards.forEach(card => {
+            card.classList.toggle('passed', reduceMotion || reach > card.offsetTop + 40);
         });
     }
 
-    window.addEventListener('scroll', highlightActiveSection);
+    function requestUpdate() {
+        if (frameRequested) return;
+        frameRequested = true;
+        requestAnimationFrame(updateOnScroll);
+    }
 
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe all sections and cards for animation
-    const animatedElements = document.querySelectorAll('.experience-card, .skill-category, .education-card, .achievement-card, .contact-card');
-    
-    animatedElements.forEach(element => {
-        element.style.opacity = '0';
-        element.style.transform = 'translateY(30px)';
-        element.style.transition = 'all 0.6s ease';
-        observer.observe(element);
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+        requestUpdate();
+        moveIndicator(activeLink);
     });
+    updateOnScroll();
+    if (document.fonts) document.fonts.ready.then(() => moveIndicator(activeLink));
+
+    navLinks.forEach(link => {
+        link.addEventListener('mouseenter', () => moveIndicator(link));
+        link.addEventListener('focus', () => moveIndicator(link));
+    });
+    navMenu.addEventListener('mouseleave', () => moveIndicator(activeLink));
+    navMenu.addEventListener('focusout', () => moveIndicator(activeLink));
+
+    // Reveal titles and cards as they arrive, one after another within a batch
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+                entry.target.style.setProperty('--delay', `${Math.min(index, 5) * 0.07}s`);
+                entry.target.classList.add('in');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.section-title, .about-text, .experience-card, .skill-category, .management-skills, ' +
+            '.education-card, .certifications, .achievement-card, .publications, .contact-card').forEach(element => {
+            element.classList.add('reveal');
+            revealObserver.observe(element);
+        });
+    }
+
+    // The profile card leans a few degrees towards the cursor
+    const heroSection = document.getElementById('home');
+    const profileCard = document.querySelector('.profile-id-card');
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const tilt = { x: 0, y: 0, targetX: 0, targetY: 0, running: false };
+
+        const stepTilt = () => {
+            tilt.x += (tilt.targetX - tilt.x) * 0.08;
+            tilt.y += (tilt.targetY - tilt.y) * 0.08;
+            profileCard.style.setProperty('--tilt-x', `${tilt.x.toFixed(3)}deg`);
+            profileCard.style.setProperty('--tilt-y', `${tilt.y.toFixed(3)}deg`);
+            tilt.running = Math.abs(tilt.targetX - tilt.x) + Math.abs(tilt.targetY - tilt.y) > 0.01;
+            if (tilt.running) requestAnimationFrame(stepTilt);
+        };
+        const aimTilt = (x, y) => {
+            tilt.targetX = x;
+            tilt.targetY = y;
+            if (!tilt.running) {
+                tilt.running = true;
+                requestAnimationFrame(stepTilt);
+            }
+        };
+
+        heroSection.addEventListener('pointermove', event => {
+            aimTilt((0.5 - event.clientY / window.innerHeight) * 7, (event.clientX / window.innerWidth - 0.5) * 9);
+        });
+        heroSection.addEventListener('pointerleave', () => aimTilt(0, 0));
+    }
 
     // Smooth scrolling for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -138,102 +182,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 window.scrollTo({
                     top: offsetPosition,
-                    behavior: 'smooth'
+                    behavior: reduceMotion ? 'auto' : 'smooth'
                 });
             }
         });
-    });
-
-    // Skill tags hover effect
-    const skillTags = document.querySelectorAll('.skill-tag');
-    skillTags.forEach(tag => {
-        tag.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.05) rotateZ(0deg)';
-        });
-        
-        tag.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1) rotateZ(0deg)';
-        });
-    });
-
-    // Experience cards stagger animation
-    const experienceCards = document.querySelectorAll('.experience-card');
-    experienceCards.forEach((item, index) => {
-        item.style.animationDelay = `${index * 0.2}s`;
-    });
-
-    // Contact cards hover effect
-    const contactCards = document.querySelectorAll('.contact-card');
-    contactCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-10px) rotateX(5deg)';
-            this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) rotateX(0deg)';
-            this.style.boxShadow = '0 5px 25px rgba(0, 0, 0, 0.1)';
-        });
-    });
-
-    // Achievement cards animation
-    const achievementCards = document.querySelectorAll('.achievement-card');
-    achievementCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            const icon = this.querySelector('.achievement-icon');
-            icon.style.transform = 'scale(1.1) rotateY(180deg)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            const icon = this.querySelector('.achievement-icon');
-            icon.style.transform = 'scale(1) rotateY(0deg)';
-        });
-    });
-
-    // Scroll progress indicator
-    function updateScrollProgress() {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        
-        // You could add a progress bar here if desired
-        // For now, we'll just use it for additional scroll-based animations
-        
-        // Parallax effect for hero section
-        const hero = document.querySelector('.hero');
-        if (hero && scrollTop < window.innerHeight) {
-            hero.style.transform = `translateY(${scrollTop * 0.5}px)`;
-        }
-    }
-
-    window.addEventListener('scroll', updateScrollProgress);
-
-    // Typing effect for hero title (optional enhancement)
-    function typeWriter(element, text, speed = 100) {
-        let i = 0;
-        element.innerHTML = '';
-        
-        function type() {
-            if (i < text.length) {
-                element.innerHTML += text.charAt(i);
-                i++;
-                setTimeout(type, speed);
-            }
-        }
-        
-        type();
-    }
-
-    // Add loading animation
-    window.addEventListener('load', function() {
-        document.body.classList.add('loaded');
-        
-        // Optional: Add typing effect to hero title
-        const heroTitle = document.querySelector('.hero-description');
-        if (heroTitle) {
-            const titleText = heroTitle.textContent;
-            typeWriter(heroTitle, titleText, 20);
-        }
     });
 
     // Print functionality
@@ -245,12 +197,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const printButtons = document.querySelectorAll('[data-print]');
     printButtons.forEach(button => {
         button.addEventListener('click', printResume);
-    });
-
-    // Enhanced scroll animations with different delays
-    const pageSections = document.querySelectorAll('.section');
-    pageSections.forEach((section, index) => {
-        section.style.animationDelay = `${index * 0.1}s`;
     });
 
     // Lazy loading for better performance
@@ -286,39 +232,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const isDark = document.body.classList.contains('dark-mode');
         localStorage.setItem('darkMode', isDark.toString());
         updateThemeIcon(isDark);
-        
-        // Update navbar immediately after theme toggle
-        const navbar = document.getElementById('navbar');
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        
-        if (scrollTop > 50) {
-            if (isDark) {
-                navbar.style.setProperty('background', 'rgba(15, 23, 42, 0.98)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
-            } else {
-                navbar.style.setProperty('background', 'rgba(255, 255, 255, 0.98)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
-            }
-        } else {
-            if (isDark) {
-                navbar.style.setProperty('background', 'rgba(15, 23, 42, 0.95)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.2)';
-            } else {
-                navbar.style.setProperty('background', 'rgba(255, 255, 255, 0.95)', 'important');
-                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-            }
-        }
-        
-        // Update star colors for theme
-        const stars = document.querySelectorAll('.temporary-star');
-        stars.forEach(star => {
-            star.style.background = isDark 
-                ? 'rgba(96,165,250,0.8)' 
-                : 'rgba(255,255,255,0.8)';
-            star.style.boxShadow = isDark
-                ? '0 0 6px rgba(96,165,250,0.6)'
-                : '0 0 6px rgba(255,255,255,0.6)';
-        });
     }
 
     // Check browser preference and saved preference
@@ -345,111 +258,30 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize theme on page load
     initializeTheme();
 
-    // Create a single star that appears, twinkles, and disappears
+    // A few faint stars that come and go around the hero text
     function createTemporaryStar() {
-        const hero = document.querySelector('.hero');
-        const star = document.createElement('div');
-        star.className = 'temporary-star';
-        
-        // Random position - avoid center area where text is
         let x, y;
         do {
-            x = Math.random() * 90 + 5; // 5% to 95% width
-            y = Math.random() * 90 + 5; // 5% to 95% height
-        } while (x > 20 && x < 80 && y > 30 && y < 70); // Avoid center text area
-        
+            x = Math.random() * 90 + 5;
+            y = Math.random() * 90 + 5;
+        } while (x > 20 && x < 80 && y > 30 && y < 70); // Keep clear of the centre
+
+        const star = document.createElement('div');
+        star.className = 'temporary-star';
         star.style.left = `${x}%`;
         star.style.top = `${y}%`;
-        star.style.position = 'absolute';
-        star.style.width = '2px';
-        star.style.height = '2px';
-        star.style.borderRadius = '50%';
-        star.style.background = document.body.classList.contains('dark-mode') 
-            ? 'rgba(96,165,250,0.8)' 
-            : 'rgba(255,255,255,0.8)';
-        star.style.boxShadow = document.body.classList.contains('dark-mode')
-            ? '0 0 6px rgba(96,165,250,0.6)'
-            : '0 0 6px rgba(255,255,255,0.6)';
-        star.style.zIndex = '2';
-        star.style.opacity = '0';
-        star.style.transform = 'scale(0.5)';
-        star.style.transition = 'all 0.8s ease-out';
-        
-        hero.appendChild(star);
-        
-        // Animate star appearance
-        setTimeout(() => {
-            star.style.opacity = '1';
-            star.style.transform = 'scale(1)';
-        }, 100);
-        
-        // Add twinkling effect
-        setTimeout(() => {
-            star.style.animation = 'twinkle-dynamic 1.5s ease-in-out infinite';
-        }, 800);
-        
-        // Remove star after random duration (4-8 seconds)
-        const lifetime = 4000 + Math.random() * 4000;
-        setTimeout(() => {
-            star.style.opacity = '0';
-            star.style.transform = 'scale(0.3)';
-            setTimeout(() => {
-                if (star.parentNode) {
-                    star.remove();
-                }
-            }, 800);
-        }, lifetime);
+        star.style.setProperty('--life', `${5 + Math.random() * 4}s`);
+        star.addEventListener('animationend', () => star.remove());
+        heroSection.appendChild(star);
     }
-    
-    // Maintain 5-8 stars visible at any given time
-    function startDynamicStars() {
-        let activeStarCount = 0;
-        const minStars = 5;
-        const maxStars = 8;
-        
-        function getActiveStarCount() {
-            return document.querySelectorAll('.temporary-star').length;
-        }
-        
-        function createStarIfNeeded() {
-            const currentCount = getActiveStarCount();
-            if (currentCount < minStars) {
-                const starsToCreate = minStars - currentCount;
-                for (let i = 0; i < starsToCreate; i++) {
-                    setTimeout(() => createTemporaryStar(), i * 200);
-                }
-            }
-        }
-        
-        function scheduleNextStar() {
-            const delay = 800 + Math.random() * 1500; // 0.8-2.3 seconds between stars
-            setTimeout(() => {
-                const currentCount = getActiveStarCount();
-                if (currentCount < maxStars) {
-                    createTemporaryStar();
-                }
-                scheduleNextStar();
-            }, delay);
-        }
-        
-        // Create initial stars immediately
-        for (let i = 0; i < minStars; i++) {
-            setTimeout(() => createTemporaryStar(), i * 300);
-        }
-        
-        // Start the continuous star creation
-        setTimeout(() => {
-            scheduleNextStar();
-        }, 2000);
-        
-        // Check every few seconds to maintain minimum star count
+
+    if (!reduceMotion) {
+        for (let i = 0; i < 5; i++) setTimeout(createTemporaryStar, i * 400);
         setInterval(() => {
-            createStarIfNeeded();
-        }, 3000);
+            const heroVisible = window.scrollY < window.innerHeight && !document.hidden;
+            if (heroVisible && heroSection.querySelectorAll('.temporary-star').length < 8) createTemporaryStar();
+        }, 1200);
     }
-    
-    // Initialize dynamic stars
-    startDynamicStars();
 
     // Theme toggle event listener
     themeToggle.addEventListener('click', toggleDarkMode);
@@ -497,10 +329,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const dotsContainer = document.getElementById('achievements-pagination-dots');
     if (achievementsGrid && dotsContainer) {
         const allCards = Array.from(achievementsGrid.querySelectorAll('.achievement-card'));
-        const pageSize = 6;
-        const pageCount = Math.ceil(allCards.length / pageSize);
+        let pageSize = 3;
+        let pageCount = 1;
         let currentPage = 0;
         let autoAdvanceTimer = null;
+        let pagesHeld = false;
 
         // Create dots
         function renderDots() {
@@ -515,19 +348,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Show cards for current page
-        function renderPage(page, animate = true) {
-            if (animate) {
-                achievementsGrid.classList.remove('paging-in');
-                achievementsGrid.classList.add('paging-out');
-                setTimeout(() => {
-                    showPage(page);
-                    achievementsGrid.classList.remove('paging-out');
-                    achievementsGrid.classList.add('paging-in');
-                }, 350);
-            } else {
+        function renderPage(page) {
+            achievementsGrid.classList.replace('paging-in', 'paging-out');
+            setTimeout(() => {
                 showPage(page);
-                achievementsGrid.classList.add('paging-in');
-            }
+                achievementsGrid.classList.replace('paging-out', 'paging-in');
+            }, 350);
         }
 
         function showPage(page) {
@@ -536,6 +362,29 @@ document.addEventListener('DOMContentLoaded', function() {
             const end = start + pageSize;
             allCards.slice(start, end).forEach(card => achievementsGrid.appendChild(card));
             renderDots();
+        }
+
+        // One row of three on desktop, two rows of two on tablets, three stacked on phones
+        // (card and gap widths match .achievements-grid in styles.css).
+        function layoutPages() {
+            const columns = Math.max(1, Math.floor((achievementsGrid.clientWidth + 32) / (350 + 32)));
+            const firstCard = currentPage * pageSize;
+            pageSize = columns === 2 ? 4 : 3;
+            pageCount = Math.ceil(allCards.length / pageSize);
+            currentPage = Math.floor(firstCard / pageSize);
+
+            // Hold the grid at its tallest page so turning pages never moves what is below it
+            achievementsGrid.style.minHeight = '';
+            let tallest = 0;
+            if (columns > 1) {
+                for (let page = 0; page < pageCount; page++) {
+                    showPage(page);
+                    tallest = Math.max(tallest, achievementsGrid.offsetHeight);
+                }
+                achievementsGrid.style.minHeight = `${tallest}px`;
+            }
+            pagesHeld = columns > 1;
+            showPage(currentPage);
         }
 
         function goToPage(page) {
@@ -553,11 +402,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
         function resetAutoAdvance() {
             if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
-            autoAdvanceTimer = setTimeout(nextPage, 5000);
+            if (!reduceMotion) autoAdvanceTimer = setTimeout(advanceIfWatching, 5000);
+        }
+
+        // Only turn the page by itself when that shifts nothing, the grid is on screen
+        // and nobody is pointing at it
+        function advanceIfWatching() {
+            const rect = achievementsGrid.getBoundingClientRect();
+            const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+            if (pagesHeld && visible > rect.height * 0.6 && !achievementsGrid.matches(':hover')) nextPage();
+            else resetAutoAdvance();
         }
 
         // Initial render
-        renderPage(currentPage, false);
+        achievementsGrid.classList.add('paging-in');
+        layoutPages();
+        if (document.fonts) document.fonts.ready.then(layoutPages);
+        let heldWidth = window.innerWidth;
+        window.addEventListener('resize', debounce(() => {
+            if (window.innerWidth === heldWidth) return;
+            heldWidth = window.innerWidth;
+            layoutPages();
+        }, 200));
         resetAutoAdvance();
     }
 });
