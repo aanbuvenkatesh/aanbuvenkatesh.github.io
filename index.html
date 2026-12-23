@@ -2,671 +2,329 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anbuvenkatesh A</title>
-    <meta name="description" content="Profile of Anbuvenkatesh">
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anbuvenkatesh A, Senior Software Engineer</title>
+  <meta name="description" content="Anbuvenkatesh A is a senior software engineer and team lead in Chennai, building distributed systems, edge infrastructure and applied AI.">
+  <meta name="theme-color" content="#fafafa">
+  <script>
+    // Set the theme before first paint
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('darkMode'); } catch (e) { }
+      var dark = saved === null ? matchMedia('(prefers-color-scheme: dark)').matches : saved === 'true';
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span>Anbu</span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#achievements" class="nav-link">Achievements</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li class="nav-indicator" id="nav-indicator" aria-hidden="true"></li>
-            </ul>
-            <div class="theme-toggle" id="theme-toggle">
-                <i class="fas fa-moon" id="theme-icon"></i>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="hero-flex" id="hero-flex">
-            <div class="hero-content left-align">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-title"><span>Anbuvenkatesh</span></h1>
-                <h2 class="hero-subtitle">Senior Software Engineer and Team Lead</h2>
-                <p class="hero-description">
-                    <span class="experience-years"></span> years of experience in architecting and building high
-                    performant distributed microservices and an AI Enthusiast.
-                </p>
-                <div class="hero-buttons">
-                    <a href="https://raw.githubusercontent.com/aanbuvenkatesh/aanbuvenkatesh.github.io/refs/heads/master/Resume.pdf"
-                        class="btn btn-primary" download><i class="fas fa-download"
-                            style="margin-right:8px;"></i>Resume</a>
-                </div>
-                <div class="hero-mobile-contacts">
-                    <a aria-label="LinkedIn" href="https://www.linkedin.com/in/anbuvenkatesh" target="_blank"><i
-                            class="fab fa-linkedin"></i></a>
-                    <a aria-label="GitHub" href="https://github.com/aanbuvenkatesh" target="_blank"><i class="fab fa-github"></i></a>
-                    <a aria-label="Email" href="mailto:anbuvenkatesh.a@outlook.com"><i class="fas fa-envelope"></i></a>
-                    <a aria-label="Phone" href="tel:+919944183012"><i class="fas fa-phone"></i></a>
-                </div>
-            </div>
-            <div class="hero-profile-card">
-                <div class="profile-id-card">
-                    <img src="profile.png" alt="Profile Picture" class="profile-picture">
-                    <div class="profile-icons">
-                        <div class="profile-icon-row">
-                            <a href="https://www.linkedin.com/in/anbuvenkatesh" target="_blank" title="LinkedIn"><i
-                                    class="fab fa-linkedin"></i></a>
-                            <span>anbuvenkatesh</span>
-                        </div>
-                        <div class="profile-icon-row">
-                            <a href="https://github.com/aanbuvenkatesh" target="_blank" title="GitHub"><i
-                                    class="fab fa-github"></i></a>
-                            <span>aanbuvenkatesh</span>
-                        </div>
-                        <div class="profile-icon-row">
-                            <a href="mailto:anbuvenkatesh.a@outlook.com" title="Email"><i
-                                    class="fas fa-envelope"></i></a>
-                            <span>anbuvenkatesh.a@outlook.com</span>
-                        </div>
-                        <div class="profile-icon-row">
-                            <a href="tel:+919944183012" title="Phone"><i class="fas fa-phone"></i></a>
-                            <span>+91-9944183012</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="hero-scroll">
-            <div class="scroll-indicator">
-                <span></span>
-            </div>
-        </div>
+  <!-- Icons: Lucide outlines, one stroke width -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  </svg>
+
+  <nav class="bar" id="bar" aria-label="Main">
+    <a class="brand" href="#home">Anbu</a>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="pill" aria-hidden="true"></li>
+    </ul>
+    <button class="round" id="theme" type="button" aria-label="Switch to dark theme"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="round" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </nav>
+
+  <!-- One field of dots, drawn over the page. Each section names the scene it wants. -->
+  <canvas id="dots" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <section class="hero" id="home" data-scene="portrait">
+      <div class="viz"><img src="profile.png" alt="Portrait of Anbuvenkatesh" width="374" height="313"></div>
+      <div class="intro">
+        <p class="role">Senior Software Engineer and Team Lead</p>
+        <p class="body"><span class="years">11</span> years building distributed systems, edge infrastructure and applied AI.</p>
+        <p class="acts">
+          <a class="btn solid" href="https://raw.githubusercontent.com/aanbuvenkatesh/aanbuvenkatesh.github.io/refs/heads/master/Resume.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Resume</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </p>
+      </div>
+      <h1 aria-label="Anbuvenkatesh"><span aria-hidden="true" style="--i:0">A</span><span aria-hidden="true" style="--i:1">n</span><span aria-hidden="true" style="--i:2">b</span><span aria-hidden="true" style="--i:3">u</span><span aria-hidden="true" style="--i:4">v</span><span aria-hidden="true" style="--i:5">e</span><span aria-hidden="true" style="--i:6">n</span><span aria-hidden="true" style="--i:7">k</span><span aria-hidden="true" style="--i:8">a</span><span aria-hidden="true" style="--i:9">t</span><span aria-hidden="true" style="--i:10">e</span><span aria-hidden="true" style="--i:11">s</span><span aria-hidden="true" style="--i:12">h</span></h1>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        I am a Software Engineer with <span class="experience-years"></span> years of experience in
-                        architecting and building high performant distributed systems across various cloud platforms and
-                        on edge servers across banking, ecommerce, and satellite network domains.
-                    </p>
-                    <p>
-                        Strategically applying LLMs to develop sophisticated RAG and Agentic systems, optimizing
-                        information retrieval and autonomous task execution. I have led engineering initiatives,
-                        encompassing hiring and training, alongside comprehensive project planning, execution and
-                        management.
-                    </p>
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Chennai, Tamil Nadu, India</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <a href="tel:+919944183012">+91-9944183012</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:anbuvenkatesh.a@outlook.com">anbuvenkatesh.a@outlook.com</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="about mist" id="about" data-scene="wave">
+      <h2 class="sr">About me</h2>
+      <p class="statement">I architect and build high-performance distributed systems, from cloud platforms to the servers at the very edge, for banking, e-commerce and satellite networks. Now I’m bringing LLMs, RAG and agents into that work, and leading the teams who ship it.</p>
+      <p class="place">Based in Chennai, Tamil Nadu, India</p>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Go</span>
-                    </div>
-                </div>
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="sr" id="work-title">Work experience</h2>
+    <article class="chapter blue" id="toast" data-scene="load">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <header>
+          <h3 class="giant">Toast</h3>
+          <p class="role">Senior Software Engineer, Security Champion</p>
+          <p class="meta">Toast Tab India, Sep 2025 to present</p>
+          <p class="lead">Took peak database load from over 80% to under 40%.</p>
+        </header>
+        <ul class="facts">
+            <li>Optimized MS-SQL server performance to relieve the database during peak production hours.</li>
+            <li>Engineered LLM-assisted workflows that cut average customer onboarding time by about 50%.</li>
+            <li>Architected the vector embedding pipeline for OpenSearch. It enables semantic and natural language search, and lays the groundwork for an agentic AI platform.</li>
+            <li>Led a team of 8 and ran the technical evaluation round for more than 50 candidates.</li>
+        </ul>
+      </div>
+    </article>
 
-                <div class="skill-category">
-                    <h3><i class="fas fa-sitemap"></i> Design Patterns</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Microservices</span>
-                        <span class="skill-tag">DDD</span>
-                        <span class="skill-tag">SOLID</span>
-                        <span class="skill-tag">REST</span>
-                        <span class="skill-tag">Event-driven</span>
-                        <span class="skill-tag">Serverless Architecture</span>
-                    </div>
-                </div>
+    <article class="chapter black" id="viasat" data-scene="orbit">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <header>
+          <h3 class="giant">Viasat</h3>
+          <p class="role">Senior Software Engineer II</p>
+          <p class="meta">Viasat India, Apr 2022 to Sep 2025</p>
+          <p class="lead">Built software that keeps edge servers secure, up to date and connected by satellite.</p>
+        </header>
+        <ul class="facts">
+            <li>Architected high-level and low-level designs for edge devices and microservices, profiling languages and frameworks along the way.</li>
+            <li>Designed a secret management microservice that eliminated production downtime from expired certificates and enabled over-the-air updates for edge servers.</li>
+            <li>Developed a common software stack for the connectivity platform.</li>
+            <li>Built agents that onboard TLS certificates and retrieve their status, using LangChain and MCP servers.</li>
+            <li>Hired, mentored and reviewed code for junior engineers while managing projects end to end.</li>
+        </ul>
+      </div>
+    </article>
 
-                <div class="skill-category">
-                    <h3><i class="fas fa-cloud"></i> Deployment & Cloud</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Kubernetes</span>
-                        <span class="skill-tag">AWS ECS</span>
-                        <span class="skill-tag">Lambda</span>
-                        <span class="skill-tag">Fargate</span>
-                        <span class="skill-tag">SNS</span>
-                        <span class="skill-tag">SQS</span>
-                        <span class="skill-tag">API Gateway</span>
-                        <span class="skill-tag">S3</span>
-                        <span class="skill-tag">CloudFormation</span>
-                    </div>
-                </div>
+    <article class="chapter mist" id="trimble" data-scene="gate">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <header>
+          <h3 class="giant">Trimble</h3>
+          <p class="role">Software Engineer II</p>
+          <p class="meta">Trimble Information Technologies India, Mar 2021 to Apr 2022</p>
+          <p class="lead">Served millions of entitlement requests every day.</p>
+        </header>
+        <ul class="facts">
+            <li>Engineered reactive microservices for the entitlement management system with Vert.x and RxJava.</li>
+            <li>Automated build and deployment pipelines with Jenkins, AWS CloudFormation and the AWS CLI.</li>
+            <li>Drove digital transformation by developing cloud-native microservices.</li>
+        </ul>
+      </div>
+    </article>
 
-                <div class="skill-category">
-                    <h3><i class="fas fa-database"></i> Databases</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">DynamoDB</span>
-                        <span class="skill-tag">MongoDB</span>
-                    </div>
-                </div>
+    <article class="chapter ink" id="temenos" data-scene="dial">
+      <div class="viz" aria-hidden="true"><p class="dial-label"><span>2</span>minutes</p></div>
+      <div class="copy">
+        <header>
+          <h3 class="giant">Temenos</h3>
+          <p class="role">Senior Software Engineer</p>
+          <p class="meta">Temenos India, Jan 2016 to Feb 2021</p>
+          <p class="lead">Got new bank customers on board in under two minutes.</p>
+        </header>
+        <ul class="facts">
+            <li>Developed digital banking microservices for onboarding, and a loan simulation service that answers in under 500 ms.</li>
+            <li>Built cloud-native systems on AWS and Azure serverless, and on-premise systems with Docker and J2EE.</li>
+            <li>Implemented REST and event-driven architectures with Kafka and Kinesis, on NoSQL and SQL databases.</li>
+            <li>Led critical on-site upgrades, go-lives and post-go-live support for Chaabi Bank, Commercial International Bank, Swazi Bank and NBS Bank.</li>
+        </ul>
+      </div>
+    </article>
 
-                <div class="skill-category">
-                    <h3><i class="fas fa-robot"></i> AI & Machine Learning</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">RAG</span>
-                        <span class="skill-tag">LangChain</span>
-                        <span class="skill-tag">Pinecone</span>
-                        <span class="skill-tag">Agentic Systems</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> CI/CD & Tools</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Jenkins</span>
-                        <span class="skill-tag">GitHub Actions</span>
-                        <span class="skill-tag">AWS CLI</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="management-skills">
-                <h3><i class="fas fa-users"></i> Management Skills</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Hiring</span>
-                    <span class="skill-tag">Mentoring</span>
-                    <span class="skill-tag">PI Planning</span>
-                    <span class="skill-tag">Project Management</span>
-                    <span class="skill-tag">Scrum</span>
-                    <span class="skill-tag">Agile</span>
-                </div>
-            </div>
-        </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">Work Experience</h2>
-            <div class="experience-grid" id="experience-grid">
-                <span class="timeline-fill" id="timeline-fill" aria-hidden="true"></span>
-                <!-- Toast -->
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div class="company-info">
-                            <h3>Senior Software Engineer, Security Champion</h3>
-                            <h4>Toast Tab India Private Limited</h4>
-                        </div>
-                        <span class="experience-duration">Sep 2025 – Present</span>
-                    </div>
-                    <div class="experience-content">
-                        <div class="experience-highlights">
-                            <div class="highlight-item">
-                                <i class="fas fa-database"></i>
-                                <span>Optimized MS-SQL server performance, reducing database load from over 80% to under 40%
-                                    during peak production hours.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-robot"></i>
-                                <span>Engineered and integrated LLM-assisted workflows, decreasing average customer
-                                    onboarding time by about 50%.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-search"></i>
-                                <span>Architected the core vector embedding pipeline for OpenSearch, enabling semantic and
-                                    natural language search and laying the groundwork for an agentic AI platform.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-users"></i>
-                                <span>Led a team of 8 and conducted the technical evaluation round for 50+ candidates,
-                                    partnering with hiring managers.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIASAT -->
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div class="company-info">
-                            <h3>Senior Software Engineer II</h3>
-                            <h4>VIASAT India Private Limited</h4>
-                        </div>
-                        <span class="experience-duration">Apr 2022 – Sep 2025</span>
-                    </div>
-                    <div class="experience-content">
-                        <div class="experience-highlights">
-                            <div class="highlight-item">
-                                <i class="fas fa-users"></i>
-                                <span>Involved in hiring and training engineers; planning, execution and managing
-                                    engineering projects.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-cogs"></i>
-                                <span>Involved in architecting services (HLD and LLD) and profiling of various languages
-                                    and frameworks for edge
-                                    devices and microservices in the ground, aligning with the overall strategy of the
-                                    organisation</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-shield-alt"></i>
-                                <span>Architecture and development of secret management microservice, eliminating the
-                                    production downtime
-                                    caused by expired certificates and modular software update and delivery for the edge
-                                    server (Over the Air
-                                    deployment).</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-satellite"></i>
-                                <span>Harmonization and development of a common software stack for connectivity
-                                    platform, that enables
-                                    internet connectivity via satellite.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-robot"></i>
-                                <span>Building agents for onboarding TLS certificates and status retrieval by creating
-                                    MCP servers and using
-                                    langchain for workflows.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Trimble -->
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div class="company-info">
-                            <h3>Software Engineer (P2)</h3>
-                            <h4>Trimble Information Technologies India Private Limited</h4>
-                        </div>
-                        <span class="experience-duration">Mar 2021 – Apr 2022</span>
-                    </div>
-                    <div class="experience-content">
-                        <div class="experience-highlights">
-                            <div class="highlight-item">
-                                <i class="fas fa-bolt"></i>
-                                <span>Development of reactive microservices for entitlement management system using
-                                    vert.x
-                                    and RxJava which helped in serving millions of requests per day at optimal resource
-                                    usage / cost</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-cloud"></i>
-                                <span>Automated the build and deployment of microservices using Jenkins, CloudFormation
-                                    and AWS CLI</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-digital-tachograph"></i>
-                                <span>Contributed to the digital transformation journey by developing cloud native
-                                    microservices.
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Temenos -->
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <div class="company-info">
-                            <h3>Senior Software Engineer</h3>
-                            <h4>Temenos India Private Limited</h4>
-                        </div>
-                        <span class="experience-duration">Jan 2016 – Feb 2021</span>
-                    </div>
-                    <div class="experience-content">
-                        <div class="experience-highlights">
-                            <div class="highlight-item">
-                                <i class="fas fa-university"></i>
-                                <span>Development of microservices for enhancing digital banking which helped in
-                                    onboarding the customer in less than 2 minutes</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-calculator"></i>
-                                <span>Development of loan simulation service with each simulation in less than
-                                    500ms</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-server"></i>
-                                <span> Had exposure on developing high-performance distributed cloud Native system (AWS
-                                    and Azure - Serverless
-                                    deployment with Lambdas and Azure Functions) and on-premise deployment using Docker
-                                    and J2EE, based
-                                    on both NoSQL (Mongo, and Dynamo DB) and SQL (MySQL) database. Used REST and event
-                                    driven approach
-                                    (Kafka and Kinesis) to develop the microservices in different stacks.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-database"></i>
-                                <span>Analysed and fixed issues, that causes financial impact during high volume
-                                    transaction processing.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <i class="fas fa-globe"></i>
-                                <span>Supported onsite critical client [Chaabi Bank, Commercial International Bank,
-                                    Swazi Bank, NBS Bank]
-                                    deployments / upgrades during go-live and post go-live</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="skills light" id="skills" data-scene="grid">
+      <h2 class="big">Skills</h2>
+      <div class="bento">
+        <div class="card c-lang">
+          <h3>Languages</h3>
+          <ul><li>Java</li><li>Python</li><li>Go</li></ul>
         </div>
+        <div class="card c-ai">
+          <h3>Applied AI</h3>
+          <ul><li>RAG</li><li>Agentic systems</li><li>Model Context Protocol</li><li>OpenSearch vectors</li><li>Anthropic Claude</li><li>Koog.ai</li><li>LangChain</li><li>Pinecone</li></ul>
+        </div>
+        <div class="card c-cloud">
+          <h3>Cloud and deployment</h3>
+          <ul><li>Docker</li><li>Kubernetes</li><li>ECS</li><li>Lambda</li><li>Fargate</li><li>SNS</li><li>SQS</li><li>API Gateway</li><li>S3</li><li>Secrets Manager</li><li>CloudWatch</li><li>EventBridge</li><li>CloudFormation</li></ul>
+        </div>
+        <div class="card c-data">
+          <h3>Databases</h3>
+          <ul><li>PostgreSQL</li><li>DynamoDB</li><li>MongoDB</li><li>MySQL</li></ul>
+        </div>
+        <div class="card c-arch">
+          <h3>Architecture</h3>
+          <ul><li>Microservices</li><li>DDD</li><li>SOLID</li><li>REST</li><li>Event-driven</li><li>Serverless</li></ul>
+        </div>
+        <div class="card c-tools">
+          <h3>CI/CD and tools</h3>
+          <ul><li>Jenkins</li><li>GitHub Actions</li><li>AWS CLI</li></ul>
+        </div>
+        <div class="card c-team">
+          <h3>Leading teams</h3>
+          <ul><li>Hiring</li><li>Mentoring</li><li>PI planning</li><li>Project management</li><li>Scrum</li><li>Agile</li></ul>
+        </div>
+      </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Education & Certifications</h2>
-            <div class="education-grid">
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Bachelor of Engineering (B.E.)</h3>
-                    <h4>Electronics and Communications Engineering</h4>
-                    <p>Park College of Engineering and Technology, Coimbatore</p>
-                    <p>Affiliated to Anna University, Chennai</p>
-                    <span class="grade">First Class (8.2 CGPA)</span>
-                    <span class="year">2011 – 2015</span>
-                </div>
-
-                <div class="education-card">
-                    <div class="education-icon">
-                        <i class="fas fa-school"></i>
-                    </div>
-                    <h3>Higher Secondary</h3>
-                    <h4>Physics, Chemistry, Maths, Computer Science</h4>
-                    <p>Saratha Higher Secondary School, Gobichettipalayam, Erode</p>
-                    <span class="grade">Distinction (94%)</span>
-                    <span class="year">2009 – 2011</span>
-                </div>
-            </div>
-
-            <div class="certifications">
-                <h3>Certifications</h3>
-                <div class="cert-grid">
-                    <div class="cert-item">
-                        <i class="fas fa-certificate"></i>
-                        <a href="https://www.hackerrank.com/Anbuvenkatesh" target="_blank" rel="noopener">HackerRank –
-                            Java / Python</a>
-                    </div>
-                    <div class="cert-item">
-                        <i class="fas fa-certificate"></i>
-                        <a href="https://www.credly.com/badges/f1f6ba68-f2b9-4b1d-b9b8-f048e2e20bc3/public_url"
-                            target="_blank" rel="noopener">Building RAG Apps Using MongoDB</a>
-                    </div>
-                    <div class="cert-item">
-                        <i class="fas fa-certificate"></i>
-                        <a href="" target="_blank" rel="noopener">Fundamentals of MCP - Hugging Face</a>
-                    </div>
-                    <div class="cert-item">
-                        <i class="fas fa-certificate"></i>
-                        <a href="https://university.mongodb.com/course_completion/9f4bcc8c-ed28-4343-b16c-a85d1399d3e7"
-                            target="_blank" rel="noopener">M001: MongoDB Basics</a>
-                    </div>
-                    <div class="cert-item">
-                        <i class="fas fa-clock"></i>
-                        <a href="" target="_blank" rel="noopener">Databricks Generative AI Associate Certification
-                            (Preparing)</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="awards mist" id="awards" data-scene="eleven">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <h2 class="big">Awards</h2>
+        <p class="lead">11-time winner of Viasat Stars, plus awards at Trimble and Temenos.</p>
+        <ul class="rows">
+            <li>
+              <details>
+                <summary><span class="when">Dec 2024</span><span class="what">Viasat Stars: One Team</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Quickly resolved an urgent technical issue with CED connectivity for a key client, minimizing downtime and earning their strong appreciation through prompt action and expertise.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Nov 2024</span><span class="what">Viasat Stars: One Team</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Swift troubleshooting and resolution of critical DNS issues, enabling the continuation of essential testing and maintaining customer confidence.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Jul 2024</span><span class="what">Viasat Stars: Explore &amp; Evolve</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Recognized for excellent exploration and research in achieving complex technical milestones, demonstrating a deep understanding of intricate architectures and effective cross-functional collaboration.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Feb 2024</span><span class="what">Viasat Stars: Challenge</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Designed, developed, and implemented critical security functionality (CRL) for a SWA, overcoming significant challenges and competing priorities.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Dec 2023</span><span class="what">Viasat Stars: Challenge</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Commended for dedicated work in assessing various technical frameworks, providing crucial insights beyond regular responsibilities.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Nov 2023</span><span class="what">Viasat Stars: Explore &amp; Evolve</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Provided expert guidance on code structure and workflow, including setting up debugging environments, to enhance team productivity and understanding.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Nov 2023</span><span class="what">Viasat Stars: Explore &amp; Evolve</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Recognized for exceeding expectations in designing and implementing a robust, well-structured framework for secret management and related security features, demonstrating a proactive approach to improving system resilience.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Feb 2023</span><span class="what">Viasat Stars: One Team</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Recognized for providing expert DevOps support, resolving a critical production blocker that enabled future system software deployments.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Jan 2023</span><span class="what">Viasat Stars: Tolerance for Ambiguity</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Received public recognition for dedicated effort and successful integration and launch of a Smart-IFE for DAL, overcoming significant technical and customer-driven challenges.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Dec 2022</span><span class="what">Third place, Viasat Hackathon ’22</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Won Third Prize for creating a slack bot that manages developer EC2 instances more effectively, reducing AWS costs while maintaining productivity.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Aug 2022</span><span class="what">Viasat Stars: One Team</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Recognized for exceptional teamwork in completing integration of three major 3rd party dockers ahead of schedule for the biggest customer.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Jul 2021</span><span class="what">Trimble Bravo</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>For taking complete responsibility and ownership in integration of entitlement system with event services.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Jul 2020</span><span class="what">GEM (Going Extra Mile) Award</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>TENACITY - Recognized as an innovator and pioneer who disrupts the status quo, never gives up, and puts company first to achieve great things.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><span class="when">Jul 2013</span><span class="what">HEP ’13, Guinness Records attempt</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <p>Participated in largest gathering by college students at Coimbatore for creating awareness against Hepatitis B virus.</p>
+              </details>
+            </li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Achievements Section -->
-    <section id="achievements" class="section">
-        <div class="container">
-            <h2 class="section-title">Achievements & Recognition</h2>
-            <div class="achievements-pagination-container">
-                <div class="achievements-grid" id="achievements-grid">
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – One Team</h3>
-                        <p> Quickly resolved an urgent technical issue with CED connectivity for a key client,
-                            minimizing
-                            downtime and earning their strong appreciation through prompt action and expertise.</p>
-                        <span class="achievement-date">Dec 2024 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – One Team</h3>
-                        <p>Swift troubleshooting and resolution of critical DNS issues, enabling the continuation of
-                            essential testing and maintaining customer confidence.</p>
-                        <span class="achievement-date">Nov 2024 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – Explore & Evolve</h3>
-                        <p>Recognized for excellent exploration and research in achieving complex technical milestones,
-                            demonstrating a deep understanding of intricate architectures and effective cross-functional
-                            collaboration.</p>
-                        <span class="achievement-date">Jul 2024 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – Challenge</h3>
-                        <p>Designed, developed, and implemented critical security functionality (CRL) for a SWA,
-                            overcoming
-                            significant challenges and competing priorities.</p>
-                        <span class="achievement-date">Feb 2024 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – Challenge</h3>
-                        <p>Commended for dedicated work in assessing various technical frameworks, providing crucial
-                            insights beyond regular responsibilities.</p>
-                        <span class="achievement-date">Dec 2023 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – Explore & Evolve</h3>
-                        <p>Provided expert guidance on code structure and workflow, including setting up debugging
-                            environments, to enhance team productivity and understanding.</p>
-                        <span class="achievement-date">Nov 2023 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – Explore & Evolve</h3>
-                        <p>Recognized for exceeding expectations in designing and implementing a robust, well-structured
-                            framework for secret management and related security features, demonstrating a proactive
-                            approach to improving system resilience."</p>
-                        <span class="achievement-date">Nov 2023 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – One Team</h3>
-                        <p>Recognized for providing expert DevOps support, resolving a critical production blocker that
-                            enabled future system software deployments.</p>
-                        <span class="achievement-date">Feb 2023 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – Tolerance for Ambiguity</h3>
-                        <p>Received public recognition for dedicated effort and successful integration and launch of a
-                            Smart-IFE for DAL, overcoming significant technical and customer-driven challenges.</p>
-                        <span class="achievement-date">Jan 2023 - Viasat</span>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-trophy"></i>
-                        </div>
-                        <h3>3rd Place - Viasat Hackathon'22</h3>
-                        <p>Won Third Prize for creating a slack bot that manages developer EC2 instances more
-                            effectively,
-                            reducing AWS costs while maintaining productivity.</p>
-                        <span class="achievement-date">Dec 2022 - Viasat</span>
-                    </div>
-
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h3>Viasat Stars – One Team</h3>
-                        <p>Recognized for exceptional teamwork in completing integration of three major 3rd party
-                            dockers
-                            ahead of schedule for the biggest customer.</p>
-                        <span class="achievement-date">Aug 2022 - Viasat</span>
-                    </div>
-
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-award"></i>
-                        </div>
-                        <h3>Trimble Bravo</h3>
-                        <p>For taking complete responsibility and ownership in integration of entitlement system with
-                            event
-                            services.</p>
-                        <span class="achievement-date">Jul 2021 - Trimble</span>
-                    </div>
-
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-gem"></i>
-                        </div>
-                        <h3>GEM (Going Extra Mile) Award</h3>
-                        <p>TENACITY - Recognized as an innovator and pioneer who disrupts the status quo, never gives
-                            up,
-                            and puts company first to achieve great things.</p>
-                        <span class="achievement-date">Jul 2020 - Temenos</span>
-                    </div>
-
-                    <div class="achievement-card">
-                        <div class="achievement-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h3>HEP'13 - Guinness Records Attempt</h3>
-                        <p>Participated in largest gathering by college students at Coimbatore for creating awareness
-                            against Hepatitis B virus.</p>
-                        <span class="achievement-date">Jul 2013</span>
-                    </div>
-                </div>
-                <div class="achievements-pagination-dots" id="achievements-pagination-dots"></div>
-            </div>
-            <div class="publications">
-                <h3>Publications</h3>
-                <div class="publication-card">
-                    <div class="publication-icon">
-                        <i class="fas fa-file-alt"></i>
-                    </div>
-                    <h4><a href="https://ieeexplore.ieee.org/document/7238478/" target="_blank" rel="noopener">"An
-                            efficient retinal art for blind people" - IEEE Podhigai</a></h4>
-                    <p>
-                        A project aimed at making visually impaired people feel the sense of vision by creating a
-                        low-cost device.
-                        The device uses specialized software to adjust images captured from webcam and send signals to a
-                        viewer
-                        array placed on the tongue, giving visually impaired persons real-time access to the external
-                        environment.
-                    </p>
-                </div>
-            </div>
+    <section class="education light" id="education" data-scene="grid">
+      <h2 class="big">Education</h2>
+      <div class="edu">
+        <div class="card wide">
+          <h3>B.E. in Electronics and Communications Engineering</h3>
+          <p>Park College of Engineering and Technology, Coimbatore. Affiliated to Anna University, Chennai.</p>
+          <p class="meta">2011 to 2015, first class with 8.2 CGPA</p>
         </div>
+        <div class="card">
+          <h3>Higher secondary</h3>
+          <p>Physics, chemistry, maths and computer science. Saratha Higher Secondary School, Gobichettipalayam, Erode.</p>
+          <p class="meta">2009 to 2011, distinction with 94%</p>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul class="links">
+            <li><a href="https://www.credly.com/badges/f1f6ba68-f2b9-4b1d-b9b8-f048e2e20bc3/public_url" target="_blank" rel="noopener">Building RAG Apps Using MongoDB</a></li>
+            <li><a href="https://university.mongodb.com/course_completion/9f4bcc8c-ed28-4343-b16c-a85d1399d3e7" target="_blank" rel="noopener">M001: MongoDB Basics</a></li>
+            <li><a href="https://www.hackerrank.com/Anbuvenkatesh" target="_blank" rel="noopener">HackerRank, Java and Python</a></li>
+            <li>Fundamentals of MCP, Hugging Face</li>
+            <li>Databricks Generative AI Associate, in preparation</li>
+          </ul>
+        </div>
+        <div class="card wide">
+          <h3>Published with IEEE Podhigai</h3>
+          <p>“<a href="https://ieeexplore.ieee.org/document/7238478/" target="_blank" rel="noopener">An efficient retinal art for blind people</a>”. A low-cost device that turns webcam images into signals on a viewer array placed on the tongue, giving visually impaired people real-time access to their surroundings.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <p>
-                    I'm always interested in discussing new opportunities, innovative projects, or potential
-                    collaborations.
-                    Feel free to reach out if you'd like to connect!
-                </p>
-                <div class="contact-grid">
-                    <div class="contact-card">
-                        <i class="fas fa-envelope"></i>
-                        <h3>Email</h3>
-                        <a href="mailto:anbuvenkatesh.a@outlook.com">anbuvenkatesh.a@<wbr>outlook.com</a>
-                    </div>
-                    <div class="contact-card">
-                        <i class="fas fa-phone"></i>
-                        <h3>Phone</h3>
-                        <a href="tel:+919944183012">+91-9944183012</a>
-                    </div>
-                    <div class="contact-card">
-                        <i class="fab fa-linkedin"></i>
-                        <h3>LinkedIn</h3>
-                        <a href="https://www.linkedin.com/in/anbuvenkatesh" target="_blank"
-                            rel="noopener">in/anbuvenkatesh</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <section class="contact blue" id="contact" data-scene="hello">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <h2 class="giant">Let’s talk</h2>
+        <p class="lead">I’m always interested in new opportunities, innovative projects and collaborations.</p>
+        <ul class="ways">
+          <li><span>Email</span><a href="mailto:anbuvenkatesh.a@outlook.com">anbuvenkatesh.a<wbr>@outlook.com</a></li>
+          <li><span>Phone</span><a href="tel:+919944183012">+91 99441 83012</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/anbuvenkatesh" target="_blank" rel="noopener">in/anbuvenkatesh</a></li>
+          <li><span>GitHub</span><a href="https://github.com/aanbuvenkatesh" target="_blank" rel="noopener">aanbuvenkatesh</a></li>
+        </ul>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+  <script src="dots.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 
 </html>
