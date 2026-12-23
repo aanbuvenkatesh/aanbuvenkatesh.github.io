@@ -121,7 +121,7 @@
     const dark = root.classList.contains('dark');
     theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     theme.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    $('meta[name="theme-color"]').content = dark ? '#09090b' : '#fafafa';
+    $('meta[name="theme-color"]').content = dark ? '#0a0a0b' : '#ffffff';
     dispatchEvent(new Event('themechange'));
   }
   theme.addEventListener('click', () => {

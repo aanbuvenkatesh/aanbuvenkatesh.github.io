@@ -207,16 +207,19 @@
   uniform vec2 uProgress;           // how far through each scene
   uniform ivec2 uMode;
   uniform vec3 uMouse;              // x, y, strength
-  out float vAlpha;
+  uniform vec3 uInk[4];             // two colours for each of the two scenes
+  out vec4 vInk;
 
-  // Returns x, y, radius in css px, and alpha
-  vec4 place(int mode, vec4 p, vec2 q, vec3 pose, float progress) {
+  // Returns x, y, radius in css px, and alpha. tint runs from the first colour to the second.
+  vec4 place(int mode, vec4 p, vec2 q, vec3 pose, float progress, out float tint) {
     vec2 at = p.xy; float size = q.x, alpha = 1.0;
+    tint = smoothstep(-0.7, 0.9, p.y + p.x * 0.35);
     if (mode == 1) {
       float level = mix(0.82, 0.38, smoothstep(0.05, 0.75, progress));
       float lit = smoothstep(-0.02, 0.02, level - p.w);
-      alpha = mix(0.3, 1.0, lit); size *= mix(0.42, 1.0, lit);
+      alpha = mix(0.45, 1.0, lit); size *= mix(0.42, 1.0, lit); tint = 1.0 - lit;
     } else if (mode == 2) {
+      tint = step(1.0, p.w);
       if (p.w < 1.0) {
         float turn = uTime * 0.12 + progress * 1.6;
         float x = p.x * cos(turn) + p.z * sin(turn), z = p.z * cos(turn) - p.x * sin(turn);
@@ -236,24 +239,27 @@
       at = vec2(x, p.y * mix(0.34, 0.98, open));
       float through = smoothstep(-0.03, 0.03, x);
       alpha = mix(0.38, 1.0, through) * smoothstep(1.0, 0.86, abs(x));
-      size *= mix(0.75, 1.25, through);
+      size *= mix(0.75, 1.25, through); tint = through;
     } else if (mode == 4) {
       float lit = smoothstep(-0.006, 0.006, mix(0.12, 0.93, smoothstep(0.0, 0.8, progress)) - p.w);
-      alpha = mix(0.22, 1.0, lit); size *= mix(0.55, 1.0, lit);
+      alpha = mix(0.4, 1.0, lit); size *= mix(0.55, 1.0, lit); tint = 1.0 - lit;
     } else if (mode == 5) {
-      return vec4((p.xy * 0.5 + 0.5) * uView, 1.3, 0.28);
+      tint = p.x * 0.5 + 0.5;
+      return vec4((p.xy * 0.5 + 0.5) * uView, 1.5, 0.5);
     } else if (mode == 6) {
+      tint = smoothstep(-0.9, 0.9, p.x);
       float near = p.z, depth = 1.0 / mix(2.6, 0.72, near);
       float lift = sin(p.x * 5.0 + uTime * 0.7 + near * 4.0) * 0.5 + sin(p.x * 2.3 - uTime * 0.45 + near * 7.0) * 0.5;
       vec2 s = vec2(0.5 + p.x * depth * 0.95, 0.66 + near * 0.26 - lift * 0.055 * depth);
-      return vec4(s * uView, mix(0.9, 3.0, near) * max(uView.x / 1440.0, 0.62), mix(0.12, 0.75, near));
+      return vec4(s * uView, mix(0.9, 3.0, near) * max(uView.x / 1440.0, 0.62), mix(0.2, 1.0, near));
     }
     return vec4(pose.xy + at * pose.z, size * pose.z * 0.5, alpha);
   }
 
   void main() {
-    vec4 a = place(uMode.x, a0, a1, uPoseA, uProgress.x);
-    vec4 b = place(uMode.y, b0, b1, uPoseB, uProgress.y);
+    float tintA, tintB;
+    vec4 a = place(uMode.x, a0, a1, uPoseA, uProgress.x, tintA);
+    vec4 b = place(uMode.y, b0, b1, uPoseB, uProgress.y, tintB);
     if (a1.x == 0.0 && uMode.x < 5) a.zw = vec2(0.0);
     if (b1.x == 0.0 && uMode.y < 5) b.zw = vec2(0.0);
 
@@ -278,24 +284,19 @@
 
     gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
     float px = s.z * 2.0 * uDpr;
-    vAlpha = s.w * min(px / 1.4, 1.0);
+    vInk = vec4(mix(mix(uInk[0], uInk[1], tintA), mix(uInk[2], uInk[3], tintB), t), s.w * min(px / 1.4, 1.0));
     gl_PointSize = s.z <= 0.01 ? 0.0 : max(px, 1.4) + 1.0;
     if (s.z <= 0.01) gl_Position = vec4(2.0);
   }`;
 
-  // The dots change colour exactly where one section ends and the next begins
   const fragment = `#version 300 es
   precision highp float;
-  in float vAlpha; out vec4 colour;
-  uniform vec3 uColours[4]; uniform float uEdges[4]; uniform float uHeight;
+  in vec4 vInk; out vec4 colour;
   void main() {
     vec2 c = gl_PointCoord * 2.0 - 1.0;
     float r = length(c), w = fwidth(r);
-    float a = vAlpha * (1.0 - smoothstep(1.0 - 1.6 * w, 1.0, r));
-    float y = uHeight - gl_FragCoord.y;
-    vec3 ink = uColours[0];
-    for (int i = 1; i < 4; i++) if (y >= uEdges[i]) ink = uColours[i];
-    colour = vec4(ink * a, a);
+    float a = vInk.a * (1.0 - smoothstep(1.0 - 1.6 * w, 1.0, r));
+    colour = vec4(vInk.rgb * a, a);
   }`;
 
   function compile(type, source) {
@@ -329,13 +330,13 @@
   let width = 0, height = 0, ratio = 1, docked = false;
 
   function readColours() {
-    const probe = document.createElement('i');
     sections.forEach(section => {
-      section.element.appendChild(probe);
-      probe.style.color = 'var(--dot)';
-      section.colour = getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(value => value / 255);
+      const style = getComputedStyle(section.element);
+      section.colours = ['--dot-a', '--dot-b'].flatMap(name => {
+        const hex = style.getPropertyValue(name).trim();
+        return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+      });
     });
-    probe.remove();
     dirty = true;
   }
 
@@ -425,7 +426,6 @@
     bind(a.buffer || a.scene, 0);
     bind(b.buffer || b.scene, 2);
     gl.uniform2f(u.uView, width, height);
-    gl.uniform1f(u.uHeight, canvas.height);
     gl.uniform1f(u.uDpr, ratio);
     gl.uniform1f(u.uTime, clock);
     gl.uniform1f(u.uIntro, intro);
@@ -434,19 +434,9 @@
     gl.uniform3fv(u.uPoseB, poseOf(b));
     gl.uniform2f(u.uProgress, still ? 1 : progressOf(a), still ? 1 : progressOf(b));
     gl.uniform2i(u.uMode, MODES[a.scene], MODES[b.scene]);
+    gl.uniform3fv(u['uInk[0]'], [...a.colours, ...b.colours]);
     gl.uniform3f(u.uMouse, mouse.x, mouse.y, mouse.power);
 
-    // Colours of the sections now on screen, top to bottom
-    let first = 0;
-    while (first < sections.length - 1 && sections[first + 1].top <= top) first++;
-    const colours = [], edges = [];
-    for (let i = 0; i < 4; i++) {
-      const section = sections[Math.min(first + i, sections.length - 1)];
-      colours.push(...section.colour);
-      edges.push(first + i < sections.length ? (section.top - top) * ratio : 1e9);
-    }
-    gl.uniform3fv(u['uColours[0]'], colours);
-    gl.uniform1fv(u['uEdges[0]'], edges);
     gl.drawArrays(gl.POINTS, 0, COUNT);
   }
 
@@ -454,11 +444,11 @@
 
   // Light dots on a dark page need the highlights, dark dots on a light page the shadows
   function choosePortrait() {
-    sections[0].buffer = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    const buffer = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    sections.forEach(section => { if (/^(portrait|hello)$/.test(section.element.dataset.scene)) section.buffer = buffer; });
   }
   store('dark', portrait(false));
   store('light', portrait(true));
-  store('hello', portrait(true));
   store('load', load());
   store('orbit', orbit());
   store('gate', gate());
