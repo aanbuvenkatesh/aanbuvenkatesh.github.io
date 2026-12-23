@@ -62,7 +62,7 @@
 
   /* Tint: the page's pale colour blends from one section to the next */
   const tint = $('#tint');
-  const tinted = $$('[data-scene]').map(element => ({ element, viz: element.querySelector('.viz') }));
+  const tinted = $$('[data-scene]').map(element => ({ element }));
   let tintNow = '';
 
   function readTints() {
@@ -86,8 +86,6 @@
     if (colour === tintNow) return;
     tintNow = colour;
     tint.style.backgroundColor = colour;
-    // On phones the picture is a solid panel that the words slide under
-    if (innerWidth <= 800) tinted.forEach(section => { if (section.viz) section.viz.style.setProperty('--bg', colour); });
   }
 
   /* Scroll: positions are measured on resize, so each frame only does arithmetic */

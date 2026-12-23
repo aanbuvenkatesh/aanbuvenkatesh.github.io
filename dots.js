@@ -207,6 +207,7 @@
   uniform vec2 uProgress;           // how far through each scene
   uniform ivec2 uMode;
   uniform vec3 uMouse;              // x, y, strength
+  uniform vec4 uWords;              // on phones: top and bottom of the words of both scenes, in css px
   uniform float uPaper;             // 1 on a white page, 0 on a black one
   uniform vec3 uInk[4];             // two colours for each of the two scenes
   out vec4 vInk;
@@ -261,6 +262,11 @@
     return vec4(pose.xy + at * pose.z, size * pose.z * 0.5, mode == 1 || mode == 4 ? alpha : solid(alpha));
   }
 
+  // How far a height on screen lies behind some words, with soft ends
+  float behind(float y, vec2 words) {
+    return smoothstep(words.x - 70.0, words.x + 6.0, y) * (1.0 - smoothstep(words.y + 16.0, words.y + 90.0, y));
+  }
+
   void main() {
     float tintA, tintB;
     vec4 a = place(uMode.x, a0, a1, uPoseA, uProgress.x, tintA);
@@ -286,6 +292,10 @@
     vec2 away = s.xy - uMouse.xy;
     float swell = mix(uMode.x == 0 ? 0.0 : 0.3, uMode.y == 0 ? 0.0 : 0.3, t);
     s.xy += away * uMouse.z * swell * exp(-dot(away, away) / 9000.0);
+
+    // The satellite's trail is hundreds of dots on top of each other, so it has to fade further
+    bool trail = (uMode.x == 2 && a0.w >= 1.0) || (uMode.y == 2 && b0.w >= 1.0);
+    s.w *= 1.0 - (trail ? 0.95 : mix(0.74, 0.84, uPaper)) * max(behind(s.y, uWords.xy), behind(s.y, uWords.zw));
 
     gl_Position = vec4(s.x / uView.x * 2.0 - 1.0, 1.0 - s.y / uView.y * 2.0, 0.0, 1.0);
     float px = s.z * 2.0 * uDpr;
@@ -330,7 +340,8 @@
   /* ---- Layout: measured on resize, never while scrolling ---- */
 
   const sections = Array.from(document.querySelectorAll('[data-scene]'), element => ({
-    element, scene: element.dataset.scene, viz: element.querySelector('.viz')
+    element, scene: element.dataset.scene, viz: element.querySelector('.viz'),
+    copy: element.querySelector('.copy'), label: element.querySelector('.dial-label')
   }));
   let width = 0, height = 0, ratio = 1, docked = false;
 
@@ -365,11 +376,21 @@
       section.height = box.height;
       if (!section.viz) return;
       const viz = section.viz.getBoundingClientRect();
-      const inset = docked ? 72 : 64, foot = docked ? 32 : 0; // clear the navigation bar and the copy
+      const inset = 64; // clear the navigation bar
       const isHero = section.scene === 'portrait';
-      const y = isHero ? viz.top + scrolled + viz.height / 2 : inset + (viz.height - inset - foot) / 2;
-      const room = Math.min(viz.width, isHero ? viz.height : viz.height - inset - foot);
-      section.pose = [viz.left + viz.width / 2, y, room / 2 * (isHero ? 1.04 : docked ? 1 : 0.84)];
+      if (docked && !isHero) {
+        // Phones: as wide as the window, just under the navigation bar
+        const size = Math.min(width * 0.92, height * 0.46);
+        section.pose = [width / 2, 76 + size / 2, size / 2];
+        const copy = section.copy.getBoundingClientRect(), style = getComputedStyle(section.copy);
+        section.words = [copy.top + scrolled + parseFloat(style.paddingTop), copy.bottom + scrolled - parseFloat(style.paddingBottom)];
+        return;
+      }
+      section.words = null;
+      if (section.label) section.label.style.opacity = '';
+      const y = isHero ? viz.top + scrolled + viz.height / 2 : inset + (viz.height - inset) / 2;
+      const room = Math.min(viz.width, isHero ? viz.height : viz.height - inset);
+      section.pose = [viz.left + viz.width / 2, y, room / 2 * (isHero ? 1.04 : 0.84)];
     });
     dirty = true;
   }
@@ -423,8 +444,16 @@
     const poseOf = section => {
       if (!section.pose) return [0, 0, 1];
       // The hero portrait leaves with the page; every other scene holds still
-      return section.scene === 'portrait' ? [section.pose[0], section.pose[1] - top, section.pose[2]] : section.pose;
+      if (section.scene === 'portrait') return [section.pose[0], section.pose[1] - top, section.pose[2]];
+      if (!section.words || section.scene === 'hello') return section.pose;
+      // On phones the picture settles into the middle of the screen as the words move over it
+      const settle = clamp01((top - section.top) / height / 0.7), ease = settle * settle * (3 - 2 * settle);
+      return [section.pose[0], section.pose[1] + (height * 0.52 - section.pose[1]) * ease, section.pose[2]];
     };
+    const wordsOf = section => section.words ? section.words.map(y => y - top) : [1e5, 2e5];
+    for (const section of [a, b]) {
+      if (section.label && section.words) section.label.style.opacity = 1 - clamp01((top - section.top) / height / 0.16);
+    }
     const progressOf = section => clamp01((top - section.top + height * 0.1) / Math.max(1, section.height - height));
 
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -434,6 +463,7 @@
     gl.uniform1f(u.uDpr, ratio);
     gl.uniform1f(u.uTime, clock);
     gl.uniform1f(u.uIntro, intro);
+    gl.uniform4f(u.uWords, ...wordsOf(a), ...wordsOf(b));
     gl.uniform1f(u.uPaper, document.documentElement.classList.contains('dark') ? 0 : 1);
     gl.uniform1f(u.uMix, position - from);
     gl.uniform3fv(u.uPoseA, poseOf(a));

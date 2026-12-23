@@ -943,28 +943,40 @@ details p {
     padding-block: 20vh 34vh;
   }
 
+  /* The picture fills the screen behind the words. It opens each section in full,
+     then dots.js softens it wherever the words pass over it. */
   .chapter,
   .awards,
   .contact {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .chapter .viz,
+  .chapter:nth-of-type(even) .viz,
   .awards .viz,
   .contact .viz {
-    height: 44vh;
-    height: 44svh;
-    background: linear-gradient(var(--bg) calc(100% - 20px), transparent);
-    margin-bottom: 8px;
+    grid-area: 1 / 1;
+    height: 100vh;
+    height: 100svh;
   }
 
   .chapter .copy,
   .chapter:nth-of-type(even) .copy,
   .awards .copy,
   .contact .copy {
-    padding: 0 var(--gutter);
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 3;
+    padding: 96px var(--gutter) 0;
     min-height: 0;
     display: block;
+  }
+
+  .dots-on .chapter .copy,
+  .dots-on .chapter:nth-of-type(even) .copy,
+  .dots-on .awards .copy,
+  .dots-on .contact .copy {
+    padding-top: calc(76px + 0.73 * min(92vw, 46vh)); /* the title overlaps the foot of the picture */
   }
 
   .chapter header {
@@ -991,16 +1003,23 @@ details p {
     padding: 20px 0;
   }
 
-  .awards .copy {
+  .dots-on .awards .copy {
     padding-bottom: 14vh;
   }
 
-  .contact .copy {
+  .dots-on .contact .copy {
     padding-bottom: 48px;
   }
 
+  /* Centred on the dial, which is as wide as the window */
   .dial-label {
-    padding: 72px 0 32px;
+    inset: 76px 0 auto;
+    height: min(92vw, 46vh);
+    padding: 0;
+  }
+
+  html:not(.dots-on) .dial-label {
+    display: none;
   }
 
   .dial-label span {
