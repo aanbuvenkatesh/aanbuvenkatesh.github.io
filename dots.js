@@ -498,7 +498,10 @@
   if (document.fonts) {
     document.fonts.load('900 200px Archivo', '11').then(() => store('eleven', lettering('11'))).catch(() => { });
   }
-  new ResizeObserver(measure).observe(document.body);
+  const resized = new ResizeObserver(measure);
+  resized.observe(document.body);
+  // The portrait's space changes when the name is fitted, even if the page stays the same height
+  sections.forEach(section => { if (section.scene === 'portrait') resized.observe(section.viz); });
   addEventListener('resize', measure);
   addEventListener('themechange', () => { choosePortrait(); readColours(); });
   if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {

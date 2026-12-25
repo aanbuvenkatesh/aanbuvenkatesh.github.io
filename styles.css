@@ -383,7 +383,12 @@ h1 {
 
 .intro .body {
   max-width: 30em;
+  text-wrap: pretty;
   color: var(--soft);
+}
+
+.keep {
+  white-space: nowrap;
 }
 
 .acts {
