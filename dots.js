@@ -7,6 +7,7 @@
   if (!gl) return canvas.remove();
 
   const COUNT = 3600;
+  const HALO = true; // trial: a circle with rays behind the first portrait
   const STRIDE = 6; // x, y, z, k, size, seed
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const random = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(20250912);
@@ -64,6 +65,44 @@
       // Dark dots draw the shadows; light dots draw the highlights
       const amount = lightDots ? Math.max(0.2, Math.min(1, Math.pow(1 - tone, 0.6) * 1.1)) : Math.max(0.36, Math.pow(tone, 0.72));
       dots.push([((i % FACE) + 0.5) / FACE * 2 - 1, (Math.floor(i / FACE) + 0.5) / FACE * 2 - 1, 0, 0, amount * 1.08 * 2 / FACE]);
+    }
+    return dots;
+  }
+
+  // A circle round the whole portrait with rays coming off it, drawn with the dots the portrait
+  // leaves spare. k is 1 for the circle and 2 for a ray; z runs from 0 to 1 along each ray.
+  // Trial styles: 1 pulse, 2 sunburst, 3 swirl, 4 equaliser.
+  const MIDDLE = 0.1, RING = 1.02, STYLES = [1, 2, 3, 4];
+  function halo(style) {
+    const dots = [], turn = Math.PI * 2;
+    const add = (angle, radius, along, k, size) =>
+      dots.push([Math.cos(angle) * radius, MIDDLE + Math.sin(angle) * radius, along, k, size]);
+    for (let i = 0; i < 192; i++) add(i / 192 * turn, RING, 0, 1, 0.021);
+    if (style === 1) {
+      for (let ray = 0; ray < 96; ray++) {
+        const steps = ray % 2 ? 5 : 8;
+        for (let i = 0; i < steps; i++) add(ray / 96 * turn, RING + 0.055 + i * 0.032, i / 7, 2, 0.022 - i * 0.0014);
+      }
+    } else if (style === 2) {
+      // Beams three dots wide that narrow to a point
+      for (let ray = 0; ray < 32; ray++) {
+        const steps = ray % 2 ? 5 : 9;
+        for (let i = 0; i < steps; i++) {
+          const across = Math.max(1, Math.round(4 * (1 - i / steps)));
+          for (let j = 0; j < across; j++) {
+            const radius = RING + 0.06 + i * 0.029;
+            add(ray / 32 * turn + (j - (across - 1) / 2) * 0.03 / radius, radius, i / 8, 2, 0.0235);
+          }
+        }
+      }
+    } else if (style === 3) {
+      for (let ray = 0; ray < 60; ray++) {
+        for (let i = 0; i < 12; i++) add(ray / 60 * turn + i * 0.034, RING + 0.045 + i * 0.022, i / 11, 2, 0.026 - i * 0.0016);
+      }
+    } else {
+      for (let ray = 0; ray < 120; ray++) {
+        for (let i = 0; i < 8; i++) add((ray + 0.5) / 120 * turn, RING + 0.055 + i * 0.032, i / 7, 2, 0.021);
+      }
     }
     return dots;
   }
@@ -202,7 +241,7 @@
   precision highp float;
   layout(location=0) in vec4 a0; layout(location=1) in vec2 a1;
   layout(location=2) in vec4 b0; layout(location=3) in vec2 b1;
-  uniform vec2 uView; uniform float uTime, uMix, uDpr, uIntro;
+  uniform vec2 uView; uniform float uTime, uMix, uDpr, uIntro, uOpen; uniform int uRays;
   uniform vec3 uPoseA, uPoseB;      // centre x, centre y, half size, in css px
   uniform vec2 uProgress;           // how far through each scene
   uniform ivec2 uMode;
@@ -220,7 +259,40 @@
   vec4 place(int mode, vec4 p, vec2 q, vec3 pose, float progress, out float tint) {
     vec2 at = p.xy; float size = q.x, alpha = 1.0;
     tint = smoothstep(-0.7, 0.9, p.y + p.x * 0.35);
-    if (mode == 1) {
+    if (mode == 0 && p.w >= 1.0) {
+      vec2 centre = vec2(0.0, 0.1), from = p.xy - centre;
+      float radius = length(from), angle = atan(from.y, from.x);
+      float glow = pow(0.5 + 0.5 * cos(angle - uTime * 0.8), 2.0);
+      if (p.w < 2.0) {
+        alpha = uOpen * mix(0.45, 1.0, glow); size *= mix(0.85, 1.25, glow);
+      } else if (uRays == 1) {
+        // Pulse: rays stretch and shrink while light travels outwards
+        float reach = (0.62 + 0.24 * sin(angle * 3.0 + uTime * 0.9) + 0.2 * sin(angle * 5.0 - uTime * 0.7)) * uOpen;
+        float pulse = pow(0.5 + 0.5 * cos(6.28318 * (p.z * 0.9 - uTime * 0.4)), 3.0);
+        alpha = (1.0 - smoothstep(reach - 0.12, reach + 0.04, p.z)) * mix(0.3, 0.95, max(pulse, glow * 0.7));
+        size *= mix(0.75, 1.25, pulse);
+      } else if (uRays == 2) {
+        // Sunburst: solid beams, turning slowly and breathing
+        angle += uTime * 0.07 + (1.0 - uOpen) * 0.5;
+        radius += 0.014 * sin(uTime * 1.3) * p.z;
+        alpha = smoothstep(p.z - 0.05, p.z + 0.1, uOpen * 1.1) * mix(0.95, 0.5, p.z);
+      } else if (uRays == 3) {
+        // Swirl: curved arms chasing each other round
+        angle += uTime * 0.16 - (1.0 - uOpen) * 1.2;
+        float chase = pow(0.5 + 0.5 * cos(angle * 3.0 - uTime * 1.4), 2.0);
+        alpha = uOpen * mix(0.3, 1.0, chase) * mix(1.0, 0.25, p.z);
+        size *= mix(0.8, 1.2, chase);
+      } else {
+        // Equaliser: each ray is a bar that rises and falls
+        float bar = floor((angle + 3.14159) / 6.28318 * 120.0);
+        float level = 0.5 + 0.28 * sin(angle * 4.0 + uTime * 1.3) * sin(angle * 7.0 - uTime * 0.9) + 0.26 * sin(bar * 2.4 + uTime * (2.0 + 1.2 * sin(bar * 1.7)));
+        level = max(level, 0.08) * uOpen;
+        float lit = 1.0 - smoothstep(level - 0.03, level + 0.05, p.z);
+        alpha = mix(0.1, 1.0, lit) * uOpen; size *= mix(0.6, 1.1, lit);
+      }
+      at = centre + vec2(cos(angle), sin(angle)) * radius;
+      size *= grow(0.15);
+    } else if (mode == 1) {
       float level = mix(0.82, 0.38, smoothstep(0.05, 0.75, progress));
       float lit = smoothstep(-0.02, 0.02, level - p.w);
       alpha = mix(0.45, 1.0, lit); size *= mix(0.42, 1.0, lit); tint = 1.0 - lit;
@@ -388,6 +460,12 @@
       }
       section.words = null;
       if (section.label) section.label.style.opacity = '';
+      if (isHero && HALO) {
+        // Room for the rays on every side, with the lowest ones just reaching the name
+        const half = Math.min(viz.height / 2.52, Math.min(viz.width, width - 8) / 2.6);
+        section.pose = [viz.left + viz.width / 2, viz.top + scrolled + viz.height / 2 - half * MIDDLE, half];
+        return;
+      }
       const y = isHero ? viz.top + scrolled + viz.height / 2 : inset + (viz.height - inset) / 2;
       const room = Math.min(viz.width, isHero ? viz.height : viz.height - inset);
       section.pose = [viz.left + viz.width / 2, y, room / 2 * (isHero ? 1.04 : 0.84)];
@@ -397,7 +475,7 @@
 
   /* ---- Drawing ---- */
 
-  let dirty = true, position = -1, intro = still ? 1 : 0, last = 0, clock = 0;
+  let dirty = true, position = -1, intro = still ? 1 : 0, open = intro, rays = 1, last = 0, clock = 0;
   const mouse = { x: -999, y: -999, power: 0, target: 0 };
   const clamp01 = value => Math.min(1, Math.max(0, value));
 
@@ -433,6 +511,7 @@
       position += (target - position) * (1 - Math.exp(-passed * 10));
       if (Math.abs(target - position) < 0.0005) position = target;
       intro = Math.min(1, intro + passed / 1.7);
+      if (intro > 0.6) open = Math.min(1, open + passed / 0.9);
       clock += passed;
       mouse.power += (mouse.target - mouse.power) * (1 - Math.exp(-passed * 6));
     }
@@ -463,6 +542,8 @@
     gl.uniform1f(u.uDpr, ratio);
     gl.uniform1f(u.uTime, clock);
     gl.uniform1f(u.uIntro, intro);
+    gl.uniform1f(u.uOpen, open * open * (3 - 2 * open));
+    gl.uniform1i(u.uRays, rays);
     gl.uniform4f(u.uWords, ...wordsOf(a), ...wordsOf(b));
     gl.uniform1f(u.uPaper, document.documentElement.classList.contains('dark') ? 0 : 1);
     gl.uniform1f(u.uMix, position - from);
@@ -481,10 +562,22 @@
   // Light dots on a dark page need the highlights, dark dots on a light page the shadows
   function choosePortrait() {
     const buffer = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-    sections.forEach(section => { if (/^(portrait|hello)$/.test(section.element.dataset.scene)) section.buffer = buffer; });
+    sections.forEach(section => { if (/^(portrait|hello)$/.test(section.element.dataset.scene)) section.buffer = buffer + (HALO && section.scene === 'portrait' ? '-halo' + rays : ''); });
   }
   store('dark', portrait(false));
   store('light', portrait(true));
+  if (HALO) {
+    STYLES.forEach(style => {
+      store('dark-halo' + style, portrait(false).concat(halo(style)));
+      store('light-halo' + style, portrait(true).concat(halo(style)));
+    });
+    addEventListener('rayschange', event => {
+      rays = event.detail;
+      if (!still) open = 0;
+      choosePortrait();
+      dirty = true;
+    });
+  }
   store('load', load());
   store('orbit', orbit());
   store('gate', gate());
